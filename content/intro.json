@@ -12,10 +12,11 @@
     "options": [
         {
             "node": "intro-1",
-            "description": "MARK_NEXT"
+            "description": "MARK_NEXT",
+            "condition": []
         }
     ],
-    "show_hud": false,
+    "show_hud": true,
     "stats": [
         {
             "stat": "fight_skill",
@@ -124,10 +125,13 @@
                 1,
                 0
             ]
-        }
-    ],
-    "equipment": [
+        },
         {
+            "stat": "life",
+            "value": "revive"
+        },
+        {
+            "stat": "equipment",
             "mode": "set",
             "content": []
         }

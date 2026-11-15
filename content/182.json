@@ -13,14 +13,14 @@
         {
             "node": "luck",
             "description": "MARK_LUCK",
-            "conditions": []
+            "conditions": [],
+            "condition": []
         }
     ],
     "options_luck": [],
     "options_fight_skill": [],
     "image": null,
     "show_hud": false,
-    "life": "nothing",
     "stats": [],
-    "equipment": []
+    "content": null
 }

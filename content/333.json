@@ -6,18 +6,24 @@
         },
         {
             "type": "story",
-            "text": "Hoď dvěma kostkami. Pokud je výsledek menší nebo roven tvému UMĚNÍ BOJE, otoč na <b>57</b>. Pokud je výsledek větší než tvé UMĚNÍ BOJE, otoč na <b>86</b>."
+            "text": "Hoď dvěma kostkami. Pokud je výsledek menší nebo roven tvému UMĚNÍ BOJE, otoč na <b>57</b>. Pokud je výsledek větší než tvé UMĚNÍ BOJE, otoč na <b>86</b>.",
+            "start_tag": true,
+            "end_tag": true,
+            "show": "always"
         }
     ],
     "options": [
         {
             "node": "fight_skill",
-            "description": "MARK_FIGHT_SKILL"
+            "description": "MARK_FIGHT_SKILL",
+            "condition": []
         }
     ],
     "show_hud": true,
     "stats": [],
-    "equipment": [],
     "options_luck": [],
-    "options_fight_skill": [57, 86]
+    "options_fight_skill": [
+        57,
+        86
+    ]
 }

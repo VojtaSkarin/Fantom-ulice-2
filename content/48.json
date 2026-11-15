@@ -13,14 +13,14 @@
         {
             "node": "intro-1",
             "description": "<i>Další stránka</i>",
-            "conditions": []
+            "conditions": [],
+            "condition": []
         }
     ],
     "options_luck": [],
     "options_fight_skill": [],
     "image": null,
     "show_hud": false,
-    "life": "nothing",
     "stats": [],
-    "equipment": []
+    "content": null
 }

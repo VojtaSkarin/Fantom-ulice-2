@@ -13,19 +13,20 @@
         {
             "node": "209",
             "description": "Odevzdat klíče a&nbsp;kredity",
-            "conditions": []
+            "conditions": [],
+            "condition": []
         },
         {
             "node": "48",
             "description": "Bojovat",
-            "conditions": []
+            "conditions": [],
+            "condition": []
         }
     ],
     "options_luck": [],
     "options_fight_skill": [],
     "image": null,
     "show_hud": false,
-    "life": "nothing",
     "stats": [],
-    "equipment": []
+    "content": null
 }

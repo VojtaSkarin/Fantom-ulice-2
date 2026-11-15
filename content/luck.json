@@ -11,7 +11,8 @@
     "options": [
         {
             "node": "",
-            "description": "MARK_CONTINUE"
+            "description": "MARK_CONTINUE",
+            "condition": []
         }
     ],
     "show_hud": true,
@@ -25,7 +26,6 @@
             ]
         }
     ],
-    "equipment": [],
     "options_luck": [],
     "options_fight_skill": []
 }

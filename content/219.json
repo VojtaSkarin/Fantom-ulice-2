@@ -6,18 +6,21 @@
         },
         {
             "type": "story",
-            "text": "Rychle mu řekneš, že jsi jeho ženu a&nbsp;syna nezabil. <i>Zkus své štěstí.</i> Pokud máš štěstí, otoč na <b>288</b>. Máš-li smůlu, otoč na <b>236</b>."
+            "text": "Rychle mu řekneš, že jsi jeho ženu a&nbsp;syna nezabil. <i>Zkus své štěstí.</i> Pokud máš štěstí, otoč na <b>288</b>. Máš-li smůlu, otoč na <b>236</b>.",
+            "start_tag": true,
+            "end_tag": true,
+            "show": "always"
         }
     ],
     "options": [
         {
             "node": "luck",
-            "description": "MARK_LUCK"
+            "description": "MARK_LUCK",
+            "condition": []
         }
     ],
     "show_hud": true,
     "stats": [],
-    "equipment": [],
     "options_luck": [
         288,
         236

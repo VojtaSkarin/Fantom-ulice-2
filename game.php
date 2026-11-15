@@ -21,6 +21,8 @@
 	
 	/* CONSTANTS */
 	{
+		define('DEBUG', true);
+		
 		// Content blocks
 		define('TITLE_MAIN', 'title_main');
 		define('TITLE_MIDDLE', 'title_middle');
@@ -37,7 +39,6 @@
 		// Type of value
 		define('THROWS', 0);
 		define('SHIFT', 1);
-		define('VALUE', 1);
 		define('MAX_TYPE', 2);
 		
 		// Type of max value
@@ -47,9 +48,12 @@
 		// Mode of stat change
 		define('INITIALIZE', 'initialize');
 		define('SET', 'set');
-		define('CHANGE', 'change');
+		define('ADD', 'add');
+		define('SUBSTRACT', 'substract');
 		
 		// Stats
+		define('LIFE', 'life');
+		define('EQUIPMENT', 'equipment');
 		define('FIGHT_SKILL', 'fight_skill');
 		define('STAMINA', 'stamina');
 		define('LUCK', 'luck');
@@ -62,7 +66,15 @@
 		define('OIL', 'oil');
 		define('WHEELS', 'wheels');
 		define('FUEL', 'fuel');
-		define('EQUIPMENT', 'equipment');
+		
+		// Story options
+		define('ALWAYS', 'always');
+		define('SURVIVED', 'survived');
+		define('DIED', 'died');
+
+		// Life modifiers
+		define('KILL', 'kill');
+		define('REVIVE', 'revive');
 		
 		// MARKS
 		define('MARKS', array(
@@ -72,6 +84,8 @@
 			'MARK_CONTINUE' => 'Pokračovat',
 			'MARK_NEXT' => '<i>Další stránka</i>',
 			));
+		
+		define("ITEMS", array("HOSE" => "plastiková hadice"));
 
 		define('BOOL_TO_INDEX', array(true => 0, false => 1));
 		define('OVERRIDE_OPTIONS', array('luck', 'fight_skill'));
@@ -87,7 +101,7 @@
 	if (array_key_exists('goto', $_GET)) {
 		$_SESSION['node'] = $_GET['goto'];
 		$_SESSION['executed'] = false;
-		header('Location: game.php');
+		//header('Location: game.php');
 	}
 		
 	// ACTION Process player's commands
@@ -98,7 +112,7 @@
 		if ($_GET['action'] == 'new-game') {
 			$_SESSION['node'] = 'intro';
 			
-		} else if ($action >= 0 && $action < count($_SESSION['options']) /*&& $_SESSION['alive'] && conditions_met($_SESSION['options'][$action])*/) {
+		} else if ($action >= 0 && $action < count($_SESSION['options']) && $_SESSION['alive'] && conditions_met($_SESSION['options'][$action])) {
 			if ($_SESSION['node'] == 'luck') {
 				$_SESSION['node'] = $_SESSION['options_luck'][BOOL_TO_INDEX[$_SESSION['luck']]];
 			} else if ($_SESSION['node'] == 'fight_skill') {
@@ -161,28 +175,9 @@
 				break;
 			}*/
 		}
-
-		// Equipment
-		foreach ($data->equipment as $equipment) {
-			if ($equipment->mode = SET) {
-				$_SESSION[EQUIPMENT] = $equipment->content;
-			} /*else if ($data->equipment->mode == INITIALIZE) {
-				$_SESSION[EQUIPMENT] = array();
-			} else if ($data->equipment->mode == ADD) {
-				$_SESSION[EQUIPMENT] = array_merge($_SESSION[$QUIPMENT], $data->equipment->content);
-			} else if ($data->equipment->mode == REMOVE) {
-				$_SESSION['stats'][EQUIPMENT] = array_diff($_SESSION[EQUIPMENT], $data->equipment->content);
-			}*/
-		}
 		
-		/*// Check death condition
+		// Check and update death condition
 		check_alive();
-		
-		if ($data->life == KILL) {
-			$_SESSION['alive'] = false;
-		} else if ($data->life == REVIVE) {
-			$_SESSION['alive'] = true;
-		}*/
 		
 		header('Location: game.php');
 	}
@@ -213,9 +208,19 @@
 	}*/
 
 		} else if ($content->type == STORY) {
-			echo "<div class=\"text\">\n";
-			echo $content->text."\n";
-			echo "</div>\n\n";
+			if ($content->show == ALWAYS ||
+				($content->show == SURVIVED && $_SESSION['alive']) ||
+				($content->show == DIED && ! $_SESSION['alive'])) {
+				if ($content->start_tag) {
+					echo "<div class=\"text\">\n";
+				}
+				
+				echo $content->text."\n";
+				
+				if ($content->end_tag) {
+					echo "</div>\n\n";
+				}
+			}
 	
 		// NOTE
 		} else if ($content->type == NOTE) {
@@ -254,21 +259,41 @@
 	}
 	
 	// Option links
-	echo "<div class=\"link-block\">\n";
-	
-	foreach ($data->options as $i => $option) {
-		echo "<div class=\"link\">\n";
+	{
+		echo "<div class=\"link-block\">\n";
 		
-		$description = replace_marks($option->description);
-		$description = str_replace('MARK_TURN', "Otočit na <b>" . $option->node . "</b>", $description);
+		if ($_SESSION['alive']) {
+			foreach ($data->options as $i => $option) {
+				if (! conditions_met($option)) {
+					continue;
+				}
+				
+				echo "<div class=\"link\">\n";
+				
+				$description = replace_marks($option->description);
+				$description = str_replace('MARK_TURN', "Otočit na <b>" . $option->node . "</b>", $description);
+				
+				echo "<a href=\"game.php?action=".($i + 1)."\">".$description."</a>\n";
+				echo "</div>\n\n";
+			}
+		// $_SESSION['alive'] == false
+		} else {
+			echo "<div class=\"link\">\n";
+			echo "<a href=\"index.php\">Přijmout porážku&nbsp;a vrátit se na úvodní stránku</a>\n";
+			echo "</div>\n\n";
+		}
 		
-		echo "<a href=\"game.php?action=".($i + 1)."\">".$description."</a>\n";
 		echo "</div>\n\n";
 	}
 	
-	echo "</div>\n\n";
-	
 	// HUD
+	if (DEBUG) {
+		echo "<div class=\"stat-block\">\n";
+		echo "<i>Node: " . $_SESSION['node'] . "</i>\n";
+		echo "<i>Life: " . ($_SESSION['alive'] ? 'Alive' : 'Deceased') . "</i>\n";
+		echo "</div>\n\n";
+	}
+	
 	if ($data->show_hud) {
 		echo "<div class=\"stat-block\">\n";
 		
@@ -302,9 +327,15 @@
 		$medkit = $_SESSION['stats'][MED_KIT][ACT];
 		echo 'MED-KIT: ';
 		echo "\n<div class=\"image-row\">\n";
+		
 		for ($_ = 0; $_ < $medkit; $_++) {
 			echo "<img class=\"medkit\" src=\"images/medkit.png\">\n";
 		}
+		
+		if ($medkit < 1) {
+			echo "žádné";
+		}
+		
 		echo "</div>\n";
 		echo "</div>\n\n";
 
@@ -447,121 +478,89 @@
 		echo "\n</div>\n";
 		echo "</div>\n\n";
 	}
-
-	/*if ($_SESSION['alive']) {
-		foreach($data->options as $i => $option) {
-			if (! conditions_met($option)) {
-				continue;
-			}
-			
-			$description = str_replace('MARK_TURN', "Otočit na <b>" . $option->node . "</b>", $description);
-			
-			echo "<div class=\"link\">\n";
-			echo "<a href=\"play.php?action=".($i + 1)."&node=".$_SESSION['node']."\">".$description."</a>\n";
-			echo "</div>\n\n";
-		}
-	} else {
-		echo "<div class=\"link\">\n";
-		echo "<a href=\"index.php\">Přijmout porážku&nbsp;a vrátit se na úvodní stranu</a>\n";
-		echo "</div>\n\n";
-	}*/
 	
 	/* Helper functions */
-	function replace_marks($string) {
-		return str_replace(array_keys(MARKS), array_values(MARKS), $string);
-	}
-	
-	function update_stat($change) {
-		$stat = &$_SESSION['stats'][$change->stat];
+	{
+		function replace_marks($string) {
+			return str_replace(array_keys(MARKS), array_values(MARKS), $string);
+		}
 		
-		if ($change->mode == INITIALIZE) {
-			$value = $change->value[SHIFT];
-			
-			for ($_ = 0; $_ < $change->value[THROWS]; $_++) {
-				$value += rand(1, 6);
-			}
-			
-			$stat[MAX] = $stat[ACT] = $value;
-			$stat[MAX_TYPE] = $change->value[MAX_TYPE];
-			
-		} else if ($change->mode == SET) {
-			$stat[ACT] = $change->value[VALUE];
-			
-		} else if ($change->mode == CHANGE) {
-			$stat[ACT] += $change->value[VALUE];
-			
-			if ($stat[ACT] < 0) {
-				$stat[ACT] = 0;
+		function update_stat($change) {
+			// Update LIFE
+			if ($change->stat == LIFE) {
+				if ($data->life == REVIVE) {
+					$_SESSION['alive'] = true;
+					
+				} else if ($data->life == KILL) {
+					$_SESSION['alive'] = false;
+				}
+			// Update EQUIPMENT
+			} else if ($change->stat == EQUIPMENT) {
+				foreach ($data->equipment as $equipment) {
+					if ($equipment->mode = SET) {
+						$_SESSION[EQUIPMENT] = $equipment->content;
+					} /*else if ($data->equipment->mode == INITIALIZE) {
+						$_SESSION[EQUIPMENT] = array();
+					} else if ($data->equipment->mode == ADD) {
+						$_SESSION[EQUIPMENT] = array_merge($_SESSION[$QUIPMENT], $data->equipment->content);
+					} else if ($data->equipment->mode == REMOVE) {
+						$_SESSION['stats'][EQUIPMENT] = array_diff($_SESSION[EQUIPMENT], $data->equipment->content);
+					}*/
+				}
+			// Update everything else
+			} else {
+				$stat = &$_SESSION['stats'][$change->stat];
 				
-			} else if ($stat[MAX_TYPE] != UNBOUNDED)
-			{
-				if ($stat[MAX_TYPE] == AS_INITIALIZED && $stat[ACT] > $stat[MAX]) {
-					$stat[ACT] = $stat[MAX];
+				$value = $change->value[SHIFT];
+				
+				for ($_ = 0; $_ < $change->value[THROWS]; $_++) {
+					$value += rand(1, 6);
+				}
+				
+				if ($change->mode == INITIALIZE) {
+					$stat[MAX] = $stat[ACT] = $value;
+					$stat[MAX_TYPE] = $change->value[MAX_TYPE];
+					
+				} else if ($change->mode == SET) {
+					$stat[ACT] = $value;
+					
+				} else if ($change->mode == ADD) {
+					$stat[ACT] += $value;
+					
+					if ($stat[MAX_TYPE] != UNBOUNDED)
+					{
+						if ($stat[MAX_TYPE] == AS_INITIALIZED && $stat[ACT] > $stat[MAX]) {
+							$stat[ACT] = $stat[MAX];
+						}
+					}
+				} else if ($change->mode == SUBSTRACT) {
+					$stat[ACT] -= $value;
+					
+					if ($stat[ACT] < 0) {
+						$stat[ACT] = 0;
+					} 
 				}
 			}
 		}
-	}
-	
-	/*
-	// Constants
-	// Mode of stat change
-	define('NOTHING', 'nothing');
-	define('ADD', 'add');
-	define('REMOVE', 'remove');
 
-	define('STATS', array(FIGHT_SKILL, STAMINA, LUCK, MED_KIT, CREDITS, FIREPOWER, ARMOUR, ROCKETS, NAILS, OIL));
-
-	// Type of value
-	define('BOUNDED', true);
-	define('UNBOUNDED', false);
-
-
-	define('IS_BOUNDED', array(
-		FIGHT_SKILL => BOUNDED,
-		STAMINA => BOUNDED,
-		LUCK => BOUNDED,
-		MED_KIT => UNBOUNDED,
-		CREDITS => UNBOUNDED,
-		FIREPOWER => BOUNDED,
-		ARMOUR => BOUNDED,
-		ROCKETS => UNBOUNDED,
-		NAILS => UNBOUNDED,
-		OIL => UNBOUNDED,
-		WHEELS => UNBOUNDED,
-		FUEL => UNBOUNDED
-	));
-
-	define('KILL', 'kill');
-	define('REVIVE', 'revive');
-
-	// Others
-	define("ITEMS", array(
-		"HOSE" => "plastiková hadice",
-	));
-
-	// Marks
-	define('MARK', 'MARK');
-	define('MARK_TURN', 'MARK_TURN');
-
-	XXXXXXX
-
-	// Helper functions
-	function conditions_met($option) {
-		$met = true;
-		
-		foreach ($option->conditions as $condition) {
-			if ($condition->type == MED_KIT) {
-				$met = $met && $_SESSION['stats'][MED_KIT][ACT] >= $condition->value;
-			}
+		function check_alive() {
+			return $_SESSION['alive'] = $_SESSION['stats'][STAMINA][ACT] > 0 && $_SESSION['stats'][ARMOUR][ACT] > 0;
 		}
 		
-		return $met;
+		function conditions_met($option) {
+			$met = true;
+			
+			foreach ($option->conditions as $condition) {
+				if ($condition->type == MED_KIT) {
+					$met = $met && $_SESSION['stats'][MED_KIT][ACT] >= $condition->value;
+				}
+				echo BOOL_TO_INDEX($met);
+			}
+			
+			return $met;
+		}
 	}
 
-	function check_alive() {
-	return $_SESSION['alive'] = $_SESSION['stats'][STAMINA][ACT] > 0 && $_SESSION['stats'][ARMOUR][ACT] > 0;
-	}
-*/
 	?>
 	
 	<?php
@@ -571,4 +570,4 @@
 </div>
 </body>
 
-<html>
+</html>

@@ -13,19 +13,20 @@
         {
             "node": "195",
             "description": "Prohledat sanitku",
-            "conditions": []
+            "conditions": [],
+            "condition": []
         },
         {
             "node": "22",
             "description": "Odjet",
-            "conditions": []
+            "conditions": [],
+            "condition": []
         }
     ],
     "options_luck": [],
     "options_fight_skill": [],
     "image": null,
     "show_hud": false,
-    "life": "nothing",
     "stats": [],
-    "equipment": []
+    "content": null
 }

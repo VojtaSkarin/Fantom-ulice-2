@@ -16,7 +16,6 @@
     "options_fight_skill": [],
     "image": null,
     "show_hud": false,
-    "life": "kill",
     "stats": [],
-    "equipment": []
+    "content": null
 }

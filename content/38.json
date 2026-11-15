@@ -13,19 +13,20 @@
         {
             "node": "176",
             "description": "Vystřelit na psa",
-            "conditions": []
+            "conditions": [],
+            "condition": []
         },
         {
             "node": "374",
             "description": "Tasit nůž",
-            "conditions": []
+            "conditions": [],
+            "condition": []
         }
     ],
     "options_luck": [],
     "options_fight_skill": [],
     "image": null,
     "show_hud": false,
-    "life": "nothing",
     "stats": [],
-    "equipment": []
+    "content": null
 }

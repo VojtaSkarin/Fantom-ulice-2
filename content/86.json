@@ -6,22 +6,61 @@
         },
         {
             "type": "story",
-            "text": "Ještě ani nestačíš vytáhnout revolver z&nbsp;pouzdra, když cizinec stiskne spoušť své brokovnice. Zahlédneš obláček dýmu a&nbsp;v&nbsp;tentýž okamžik ucítíš bolest v&nbsp;pravém stehně. Jsi vržen na zeď a&nbsp;když se hroutíš k&nbsp;zemi, zní ti v&nbsp;uších zvuk výstřelu. Hoď jednou kostkou, přičti 2 a&nbsp;výsledek odečti od své STAMINY. Muž se otočí a&nbsp;odchází; nechává tě tu napospas psům. Pokud chceš použít Med-Kit a&nbsp;hned ošetřit své zranění, otoč na <b>38</b>. Pokud se chceš doplazit do bezpečí svého auta, otoč na <b>256</b>."
+            "text": "Ještě ani nestačíš vytáhnout revolver z&nbsp;pouzdra, když cizinec stiskne spoušť své brokovnice. Zahlédneš obláček dýmu a&nbsp;v&nbsp;tentýž okamžik ucítíš bolest v&nbsp;pravém stehně. Jsi vržen na zeď a&nbsp;když se hroutíš k&nbsp;zemi, zní ti v&nbsp;uších zvuk výstřelu. Hoď jednou kostkou, přičti 2 a&nbsp;výsledek odečti od své STAMINY.",
+            "start_tag": true,
+            "end_tag": false,
+            "show": "always"
+        },
+        {
+            "type": "story",
+            "text": "Muž se otočí a&nbsp;odchází; nechává tě tu napospas psům. Pokud chceš použít Med-Kit a&nbsp;hned ošetřit své zranění, otoč na <b>38</b>. Pokud se chceš doplazit do bezpečí svého auta, otoč na <b>256</b>.",
+            "start_tag": false,
+            "end_tag": true,
+            "show": "survived"
+        },
+        {
+            "type": "story",
+            "text": "",
+            "start_tag": false,
+            "end_tag": true,
+            "show": "died"
+        },
+        {
+            "type": "story",
+            "text": "Zásah z brokovnice tě usmrtil.",
+            "start_tag": true,
+            "end_tag": true,
+            "show": "died"
         }
     ],
     "options": [
         {
-            "node": "126",
-            "description": "Zjistit, co se děje"
+            "node": "38",
+            "description": "Použít Med-Kit",
+            "condition": [
+				{
+                    "type": "med_kit",
+                    "value": 1
+                }
+			]
         },
         {
-            "node": "34",
-            "description": "Odjet z města"
+            "node": "256",
+            "description": "Odplazit se k autu",
+            "condition": []
         }
     ],
     "show_hud": true,
-    "stats": [],
-    "equipment": [],
+    "stats": [
+        {
+            "stat": "stamina",
+            "mode": "substract",
+            "value": [
+                1,
+                2
+            ]
+        }
+    ],
     "options_luck": [],
     "options_fight_skill": []
 }

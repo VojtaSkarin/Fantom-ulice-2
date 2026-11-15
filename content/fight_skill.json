@@ -12,12 +12,12 @@
     "options": [
         {
             "node": "",
-            "description": "MARK_CONTINUE"
+            "description": "MARK_CONTINUE",
+            "condition": []
         }
     ],
     "show_hud": true,
     "stats": [],
-    "equipment": [],
     "options_luck": [],
     "options_fight_skill": []
 }

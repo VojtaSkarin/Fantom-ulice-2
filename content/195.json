@@ -17,19 +17,20 @@
         {
             "node": "182",
             "description": "Odplazit se do trávy",
-            "conditions": []
+            "conditions": [],
+            "condition": []
         },
         {
             "node": "356",
             "description": "Skrýt se pod sanitkou",
-            "conditions": []
+            "conditions": [],
+            "condition": []
         }
     ],
     "options_luck": [],
     "options_fight_skill": [],
     "image": null,
     "show_hud": false,
-    "life": "nothing",
     "stats": [],
-    "equipment": []
+    "content": null
 }

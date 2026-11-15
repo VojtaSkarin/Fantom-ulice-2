@@ -6,18 +6,21 @@
         },
         {
             "type": "story",
-            "text": "Muž se na tebe podívá, odplivne si a&nbsp;vzkřikne: &bdquo;Povídám tas, ty špinavý vrahu!&ldquo; Nemáš na výběr, musíš ho poslechnout (otoč na <b>333</b>)."
+            "text": "Muž se na tebe podívá, odplivne si a&nbsp;vzkřikne: &bdquo;Povídám tas, ty špinavý vrahu!&ldquo; Nemáš na výběr, musíš ho poslechnout (otoč na <b>333</b>).",
+            "start_tag": true,
+            "end_tag": true,
+            "show": "always"
         }
     ],
     "options": [
         {
             "node": "333",
-            "description": "MARK_TURN"
+            "description": "MARK_TURN",
+            "condition": []
         }
     ],
     "show_hud": true,
     "stats": [],
-    "equipment": [],
     "options_luck": [],
     "options_fight_skill": []
 }

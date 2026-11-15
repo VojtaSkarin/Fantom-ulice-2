@@ -27,11 +27,9 @@ foreach (scandir($path) as $file) {
 }
 
 function add_content(&$object) {
-	/*
-	// Kill or revive
-	if (! property_exists($object, 'life')) {
-		$object->life = 'nothing';
+	foreach($object->options as &$option) {
+		$option->conditions = $option->condition;
+		unset($option->condition);
 	}
-	*/
 }
 ?>

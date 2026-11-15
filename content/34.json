@@ -6,22 +6,26 @@
         },
         {
             "type": "story",
-            "text": "Brzy opustíš město a&nbsp;kličkuješ po cestě mezi vraky aut a&nbsp;padlými stromy. O&nbsp;kus dál před sebou vidíš, že se cesta napojuje na velkou dálnici vedoucí k&nbsp;jihu. U&nbspkřižovatky stojí malé benzínové čerpadlo s názvem Joeova pumpa. Zastavíš, protože tě zaujme opodál zaparkovaný sporťák, vyhlížející čistě a&nbsp;v&nbsp;dobrém stavu. Najednou z kanceláře vyjde mladá dívka oblečená v&nbsp;tričku a&nbsp;modrých džínách. Usměje se a&nbsp;říká: &bdquo;Ahoj, co pro tebe můžu udělat?&ldquo; Pokud si s&nbsp;ní chceš promluvit, otoč na <b>302</b>. Pokud raději odjedeš a&nbsp;zahneš na dálnici, otoč na <b>167</b>."
+            "text": "Brzy opustíš město a&nbsp;kličkuješ po cestě mezi vraky aut a&nbsp;padlými stromy. O&nbsp;kus dál před sebou vidíš, že se cesta napojuje na velkou dálnici vedoucí k&nbsp;jihu. U&nbspkřižovatky stojí malé benzínové čerpadlo s názvem Joeova pumpa. Zastavíš, protože tě zaujme opodál zaparkovaný sporťák, vyhlížející čistě a&nbsp;v&nbsp;dobrém stavu. Najednou z kanceláře vyjde mladá dívka oblečená v&nbsp;tričku a&nbsp;modrých džínách. Usměje se a&nbsp;říká: &bdquo;Ahoj, co pro tebe můžu udělat?&ldquo; Pokud si s&nbsp;ní chceš promluvit, otoč na <b>302</b>. Pokud raději odjedeš a&nbsp;zahneš na dálnici, otoč na <b>167</b>.",
+            "start_tag": true,
+            "end_tag": true,
+            "show": "always"
         }
     ],
     "options": [
         {
             "node": "302",
-            "description": "Promluvit si s dívkou"
+            "description": "Promluvit si s dívkou",
+            "condition": []
         },
         {
             "node": "167",
-            "description": "Odjet"
+            "description": "Odjet",
+            "condition": []
         }
     ],
     "show_hud": true,
     "stats": [],
-    "equipment": [],
     "options_luck": [],
     "options_fight_skill": []
 }

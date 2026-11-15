@@ -16,19 +16,20 @@
         {
             "node": "341",
             "description": "Jet na východ",
-            "conditions": []
+            "conditions": [],
+            "condition": []
         },
         {
             "node": "66",
             "description": "Jet na západ",
-            "conditions": []
+            "conditions": [],
+            "condition": []
         }
     ],
     "options_luck": [],
     "options_fight_skill": [],
     "image": null,
     "show_hud": false,
-    "life": "nothing",
     "stats": [],
-    "equipment": []
+    "content": null
 }
