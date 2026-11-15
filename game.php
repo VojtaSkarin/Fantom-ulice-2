@@ -20,61 +20,168 @@
 	session_start();
 	
 	/* CONSTANTS */
-	define('TITLE_MAIN', 'title_main');
-	define('TITLE_MIDDLE', 'title_middle');
-	define('STORY', 'story');
-	define('NOTE', 'note');
-	define('IMAGE', 'image');
-	
-	// MARKS
-	define('MARKS', array(
-		/*'MARK_LUCK' => '<i>Zkusit štěstí</i>',
-		'MARK_FIGHT_SKILL' => '<i>Otestovat své schopnosti</i>',
-		'MARK_SHOWDOWN' => '<i>Poměřit síly</i>',
-		'MARK_CONTINUE' => 'Pokračovat',*/
-		'MARK_NEXT' => '<i>Další stránka</i>',
-		/*'MARK_DATE_1' => localized_date(1),
-		'MARK_DATE_2' => localized_date(2)*/
-		));
+	{
+		// Content blocks
+		define('TITLE_MAIN', 'title_main');
+		define('TITLE_MIDDLE', 'title_middle');
+		define('STORY', 'story');
+		define('NOTE', 'note');
+		define('IMAGE', 'image');
+		define('LUCK_RESULT', 'luck_result');
+		define('FIGHT_SKILL_RESULT', 'fight_skill_result');
+
+		// Type of stat
+		define('MAX', 'maximum');
+		define('ACT', 'actual');
+		
+		// Type of value
+		define('THROWS', 0);
+		define('SHIFT', 1);
+		define('VALUE', 1);
+		define('MAX_TYPE', 2);
+		
+		// Type of max value
+		define('UNBOUNDED', 0);
+		define('AS_INITIALIZED', 1);
+		
+		// Mode of stat change
+		define('INITIALIZE', 'initialize');
+		define('SET', 'set');
+		define('CHANGE', 'change');
+		
+		// Stats
+		define('FIGHT_SKILL', 'fight_skill');
+		define('STAMINA', 'stamina');
+		define('LUCK', 'luck');
+		define('MED_KIT', 'med_kit');
+		define('CREDITS', 'credits');
+		define('FIREPOWER', 'firepower');
+		define('ARMOUR', 'armour');
+		define('ROCKETS', 'rockets');
+		define('NAILS', 'nails');
+		define('OIL', 'oil');
+		define('WHEELS', 'wheels');
+		define('FUEL', 'fuel');
+		define('EQUIPMENT', 'equipment');
+		
+		// MARKS
+		define('MARKS', array(
+			'MARK_LUCK' => '<i>Zkusit štěstí</i>',
+			'MARK_FIGHT_SKILL' => '<i>Otestovat své schopnosti</i>',
+			/*'MARK_SHOWDOWN' => '<i>Poměřit síly</i>',*/
+			'MARK_CONTINUE' => 'Pokračovat',
+			'MARK_NEXT' => '<i>Další stránka</i>',
+			));
+
+		define('BOOL_TO_INDEX', array(true => 0, false => 1));
+		define('OVERRIDE_OPTIONS', array('luck', 'fight_skill'));
+	}
 
 	// Initialize on fresh start
 	if (empty($_SESSION['node'])) {
 		$_SESSION['node'] = 'intro';
-		//$_SESSION['executed'] = false;
+		$_SESSION['executed'] = false;
 	}
 	
-	// Parse JSON data
-	$file_content = file_get_contents("content/".$_SESSION['node'].".json");
-	$sanitized = str_replace(["\r\n", "\t"], '', $file_content);
-	
-	try {
-		$data = json_decode($sanitized, null, 512, JSON_THROW_ON_ERROR);
-	} catch (Exception $e) {
-		echo $e->getMessage();
+	// GOTO Remove from release
+	if (array_key_exists('goto', $_GET)) {
+		$_SESSION['node'] = $_GET['goto'];
+		$_SESSION['executed'] = false;
+		header('Location: game.php');
 	}
 		
-	// Process player's commands
+	// ACTION Process player's commands
 	if (array_key_exists('action', $_GET)) {
-		/*$valid = true;*/
+		$valid = true;
 		$action = intval($_GET['action']) - 1;
 		
 		if ($_GET['action'] == 'new-game') {
 			$_SESSION['node'] = 'intro';
 			
-		} else if ($action >= 0 && $action < count($data->options) /*&& $_SESSION['alive'] && conditions_met($_SESSION['options'][$action])*/) {
-			/*if ($_SESSION['node'] == 'luck') {
+		} else if ($action >= 0 && $action < count($_SESSION['options']) /*&& $_SESSION['alive'] && conditions_met($_SESSION['options'][$action])*/) {
+			if ($_SESSION['node'] == 'luck') {
 				$_SESSION['node'] = $_SESSION['options_luck'][BOOL_TO_INDEX[$_SESSION['luck']]];
 			} else if ($_SESSION['node'] == 'fight_skill') {
 				$_SESSION['node'] = $_SESSION['options_fight_skill'][BOOL_TO_INDEX[$_SESSION['fight_skill']]];
-			} else */{
-				$_SESSION['node'] = $data->options[$action]->node;
+			} else {
+				$_SESSION['node'] = $_SESSION['options'][$action]->node;
 			}
-		}/* else {
+		} else {
 			$valid = false;
 		}
 		
 		if ($valid) {
 			$_SESSION['executed'] = false;
+		}
+	}
+	
+	// Parse JSON data (already with NEW node)
+	{
+		$file_content = file_get_contents("content/".$_SESSION['node'].".json");
+		$sanitized = str_replace(["\r\n", "\t"], '', $file_content);
+		
+		try {
+			$data = json_decode($sanitized, null, 512, JSON_THROW_ON_ERROR);
+		} catch (Exception $e) {
+			echo "<div style=\"color: red; font-size: 40; font-weight: bold; text-transform: uppercase;\" >".$e->getMessage()."</div>";
+		}
+	}
+
+	// JSON is loaded AFTER command processing
+	if ($data != null) {
+		$_SESSION['options'] = $data->options;
+		
+		if (! in_array($_SESSION['node'], OVERRIDE_OPTIONS)) {
+			$_SESSION['options_luck'] = $data->options_luck;
+			$_SESSION['options_fight_skill'] = $data->options_fight_skill;
+		}
+	}
+	
+	// On first loading actions
+	if (! $_SESSION['executed']) {
+		$_SESSION['executed'] = true;
+
+		// Luck
+		if ($_SESSION['node'] == 'luck') {
+			$_SESSION['throw'] = rand(1, 6) + rand(1, 6);
+			$_SESSION['luck'] = $_SESSION['throw'] <= $_SESSION['stats'][LUCK][ACT];
+		}
+		
+		// Fight skill
+		if ($_SESSION['node'] == 'fight_skill') {
+			$_SESSION['throw'] = rand(1, 6) + rand(1, 6);
+			$_SESSION['fight_skill'] = $_SESSION['throw'] <= $_SESSION['stats'][FIGHT_SKILL][ACT];
+		}
+
+		// Stats
+		foreach ($data->stats as $stat) {
+			update_stat($stat);
+			
+			/*if (! check_alive() && $_SESSION['node'] != 'intro') {
+				break;
+			}*/
+		}
+
+		// Equipment
+		foreach ($data->equipment as $equipment) {
+			if ($equipment->mode = SET) {
+				$_SESSION[EQUIPMENT] = $equipment->content;
+			} /*else if ($data->equipment->mode == INITIALIZE) {
+				$_SESSION[EQUIPMENT] = array();
+			} else if ($data->equipment->mode == ADD) {
+				$_SESSION[EQUIPMENT] = array_merge($_SESSION[$QUIPMENT], $data->equipment->content);
+			} else if ($data->equipment->mode == REMOVE) {
+				$_SESSION['stats'][EQUIPMENT] = array_diff($_SESSION[EQUIPMENT], $data->equipment->content);
+			}*/
+		}
+		
+		/*// Check death condition
+		check_alive();
+		
+		if ($data->life == KILL) {
+			$_SESSION['alive'] = false;
+		} else if ($data->life == REVIVE) {
+			$_SESSION['alive'] = true;
 		}*/
 		
 		header('Location: game.php');
@@ -123,66 +230,44 @@
 			} else {
 				echo "ERROR: Image is missing!";
 			}
+
+		// LUCK CHECK RESULT
+		} else if ($content->type == LUCK_RESULT) {
+			echo "<div class=\"text\">\n";
+			echo "Výsledek hodu: " . $_SESSION['throw'] . "\n";
+			echo "</div>\n\n";
+			
+			echo "<div class=\"text\">\n";
+			echo ($_SESSION['luck'] ? "Máš štěstí." : "Máš smůlu.") . "\n";
+			echo "</div>\n\n";
+
+		// FIGHT SKILL CHECK RESULT
+		} else if ($content->type == FIGHT_SKILL_RESULT) {
+			echo "<div class=\"text\">\n";
+			echo "Výsledek hodu: " . $_SESSION['throw'] . "\n";
+			echo "</div>\n\n";
+			
+			echo "<div class=\"text\">\n";
+			echo ($_SESSION['fight_skill'] ? "Zvládl jsi zareagovat." : "Nezvládl jsi zareagovat.") . "\n";
+			echo "</div>\n\n";
 		}
 	}
 	
 	// Option links
 	echo "<div class=\"link-block\">\n";
+	
 	foreach ($data->options as $i => $option) {
 		echo "<div class=\"link\">\n";
+		
 		$description = replace_marks($option->description);
+		$description = str_replace('MARK_TURN', "Otočit na <b>" . $option->node . "</b>", $description);
+		
 		echo "<a href=\"game.php?action=".($i + 1)."\">".$description."</a>\n";
 		echo "</div>\n\n";
 	}
 	
 	echo "</div>\n\n";
-
-	/*if ($_SESSION['alive']) {
-		foreach($data->options as $i => $option) {
-			if (! conditions_met($option)) {
-				continue;
-			}
-			
-			$description = str_replace('MARK_TURN', "Otočit na <b>" . $option->node . "</b>", $description);
-			
-			echo "<div class=\"link\">\n";
-			echo "<a href=\"play.php?action=".($i + 1)."&node=".$_SESSION['node']."\">".$description."</a>\n";
-			echo "</div>\n\n";
-		}
-	} else {
-		echo "<div class=\"link\">\n";
-		echo "<a href=\"index.php\">Přijmout porážku&nbsp;a vrátit se na úvodní stranu</a>\n";
-		echo "</div>\n\n";
-	}*/
 	
-	/* Helper functions */
-	function replace_marks($string) {
-		return str_replace(array_keys(MARKS), array_values(MARKS), $string);
-	}
-	
-	/*
-	// Luck
-	if ($_SESSION['node'] == 'luck') {
-		echo "<div class=\"text\">\n";
-		echo "Výsledek hodu: " . $_SESSION['throw'] . "\n";
-		echo "</div>\n\n";
-		
-		echo "<div class=\"text\">\n";
-		echo ($_SESSION['luck'] ? "Máš štěstí." : "Máš smůlu.") . "\n";
-		echo "</div>\n\n";
-	}
-
-	// Fight skill
-	if ($_SESSION['node'] == 'fight_skill') {
-		echo "<div class=\"text\">\n";
-		echo "Výsledek hodu: " . $_SESSION['throw'] . "\n";
-		echo "</div>\n\n";
-		
-		echo "<div class=\"text\">\n";
-		echo ($_SESSION['fight_skill'] ? "Zvládl jsi zareagovat." : "Nezvládl jsi zareagovat.") . "\n";
-		echo "</div>\n\n";
-	}
-
 	// HUD
 	if ($data->show_hud) {
 		echo "<div class=\"stat-block\">\n";
@@ -214,18 +299,22 @@
 
 		// MedKit
 		echo "<div class=\"stat\">\n";
-		echo 'MED-KIT: ';
 		$medkit = $_SESSION['stats'][MED_KIT][ACT];
-		for ($i = 0; $i < $medkit; $i++) {
-			echo "<img class=\"medkit\" src=\"images/medkit.png\">";
+		echo 'MED-KIT: ';
+		echo "\n<div class=\"image-row\">\n";
+		for ($_ = 0; $_ < $medkit; $_++) {
+			echo "<img class=\"medkit\" src=\"images/medkit.png\">\n";
 		}
-		echo "\n</div>\n\n";
+		echo "</div>\n";
+		echo "</div>\n\n";
 
 		// Credits
 		echo "<div class=\"stat\">\n";
 		$credits = $_SESSION['stats'][CREDITS][ACT];
 		echo 'KREDITY: ' . $credits;
+		echo "\n<div class=\"image-row\">\n";
 		echo "<img class=\"credit\" src=\"images/credit.png\">\n";
+		echo "</div>\n";
 		echo "</div>\n";
 		
 		echo "</div>\n\n";
@@ -254,9 +343,11 @@
 		echo "<div class=\"stat\">\n";
 		$rockets = $_SESSION['stats'][ROCKETS][ACT];
 		echo 'RAKETY: ';
+		echo "\n<div class=\"image-row\">\n";
 		for ($i = 0; $i < $rockets; $i++) {
 			echo '<img class="rocket" src="images/rocket.png">';
 		}
+		echo "</div>\n";
 		
 		if ($rockets < 1) {
 			echo "žádné";
@@ -268,9 +359,11 @@
 		echo "<div class=\"stat\">\n";
 		$nails = $_SESSION['stats'][NAILS][ACT];
 		echo 'ŽELEZNÉ BODCE: ';
+		echo "\n<div class=\"image-row\">\n";
 		for ($i = 0; $i < $nails; $i++) {
 			echo '<img class="nails" src="images/nails.png">';
 		}
+		echo "</div>\n";
 		
 		if ($nails < 1) {
 			echo "žádné";
@@ -282,9 +375,11 @@
 		echo "<div class=\"stat\">\n";
 		$oil = $_SESSION['stats'][OIL][ACT];
 		echo 'OLEJ: ';
+		echo "\n<div class=\"image-row\">\n";
 		for ($i = 0; $i < $oil; $i++) {
 			echo '<img class="oil" src="images/oil.png">';
 		}
+		echo "</div>\n";
 		
 		if ($oil < 1) {
 			echo "žádný";
@@ -296,9 +391,11 @@
 		echo "<div class=\"stat\">\n";
 		$wheels = $_SESSION['stats'][WHEELS][ACT];
 		echo 'REZERVNÍ KOLA: ';
+		echo "\n<div class=\"image-row\">\n";
 		for ($i = 0; $i < $wheels; $i++) {
 			echo '<img class="wheel" src="images/wheel.png">';
 		}
+		echo "</div>\n";
 		
 		if ($wheels < 1) {
 			echo "žádná";
@@ -310,9 +407,11 @@
 		echo "<div class=\"stat\">\n";
 		$fuel = $_SESSION['stats'][FUEL][ACT];
 		echo 'PALIVO: ';
+		echo "\n<div class=\"image-row\">\n";
 		for ($i = 0; $i < $fuel; $i++) {
 			echo '<img class="canister" src="images/canister.png">';
 		}
+		echo "</div>\n";
 		
 		if ($fuel < 1) {
 			echo "žádné";
@@ -348,45 +447,71 @@
 		echo "\n</div>\n";
 		echo "</div>\n\n";
 	}
-	*/
+
+	/*if ($_SESSION['alive']) {
+		foreach($data->options as $i => $option) {
+			if (! conditions_met($option)) {
+				continue;
+			}
+			
+			$description = str_replace('MARK_TURN', "Otočit na <b>" . $option->node . "</b>", $description);
+			
+			echo "<div class=\"link\">\n";
+			echo "<a href=\"play.php?action=".($i + 1)."&node=".$_SESSION['node']."\">".$description."</a>\n";
+			echo "</div>\n\n";
+		}
+	} else {
+		echo "<div class=\"link\">\n";
+		echo "<a href=\"index.php\">Přijmout porážku&nbsp;a vrátit se na úvodní stranu</a>\n";
+		echo "</div>\n\n";
+	}*/
+	
+	/* Helper functions */
+	function replace_marks($string) {
+		return str_replace(array_keys(MARKS), array_values(MARKS), $string);
+	}
+	
+	function update_stat($change) {
+		$stat = &$_SESSION['stats'][$change->stat];
+		
+		if ($change->mode == INITIALIZE) {
+			$value = $change->value[SHIFT];
+			
+			for ($_ = 0; $_ < $change->value[THROWS]; $_++) {
+				$value += rand(1, 6);
+			}
+			
+			$stat[MAX] = $stat[ACT] = $value;
+			$stat[MAX_TYPE] = $change->value[MAX_TYPE];
+			
+		} else if ($change->mode == SET) {
+			$stat[ACT] = $change->value[VALUE];
+			
+		} else if ($change->mode == CHANGE) {
+			$stat[ACT] += $change->value[VALUE];
+			
+			if ($stat[ACT] < 0) {
+				$stat[ACT] = 0;
+				
+			} else if ($stat[MAX_TYPE] != UNBOUNDED)
+			{
+				if ($stat[MAX_TYPE] == AS_INITIALIZED && $stat[ACT] > $stat[MAX]) {
+					$stat[ACT] = $stat[MAX];
+				}
+			}
+		}
+	}
 	
 	/*
 	// Constants
 	// Mode of stat change
 	define('NOTHING', 'nothing');
-	define('INITIALIZE', 'initialize');
-	define('SET', 'set');
 	define('ADD', 'add');
-	define('SUBSTRACT', 'substract');
 	define('REMOVE', 'remove');
-
-	// Stats
-	define('FIGHT_SKILL', 'fight_skill');
-	define('STAMINA', 'stamina');
-	define('LUCK', 'luck');
-	define('MED_KIT', 'med_kit');
-	define('CREDITS', 'credits');
-	define('FIREPOWER', 'firepower');
-	define('ARMOUR', 'armour');
-	define('ROCKETS', 'rockets');
-	define('NAILS', 'nails');
-	define('OIL', 'oil');
-	define('WHEELS', 'wheels');
-	define('FUEL', 'fuel');
-	define('EQUIPMENT', 'equipment');
 
 	define('STATS', array(FIGHT_SKILL, STAMINA, LUCK, MED_KIT, CREDITS, FIREPOWER, ARMOUR, ROCKETS, NAILS, OIL));
 
-	define('BOOL_TO_INDEX', array(true => 0, false => 1));
-
-	// Type of stat
-	define('MAX', 'maximum');
-	define('ACT', 'actual');
-
 	// Type of value
-	define('THROWS', 0);
-	define('SHIFT', 1);
-
 	define('BOUNDED', true);
 	define('UNBOUNDED', false);
 
@@ -415,122 +540,12 @@
 	));
 
 	// Marks
-	define('MONTHS', array(
-		array('leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červenec', 'srpen', 'září', 'říjen', 'listopad', 'prosinec'),
-		array('ledna', 'února', 'března', 'dubna', 'května', 'června', 'července', 'srpna', 'září', 'října', 'listopadu', 'prosince')));
-		
 	define('MARK', 'MARK');
 	define('MARK_TURN', 'MARK_TURN');
 
 	XXXXXXX
 
-	// Remove from release
-	if (array_key_exists('goto', $_GET)) {
-		$_SESSION['node'] = $_GET['goto'];
-		$_SESSION['executed'] = false;
-		header('Location: play.php');
-	}
-	
-	define('CHECKS', array('luck', 'fight_skill'));
-
-	// JSON is loaded AFTER command processing
-	if ($data != null) {
-		$_SESSION['options'] = $data->options;
-		
-		if (! in_array($_SESSION['node'], CHECKS)) {
-			$_SESSION['options_luck'] = $data->options_luck;
-			$_SESSION['options_fight_skill'] = $data->options_fight_skill;
-		}
-	}
-
-	// On first loading actions
-	if (! $_SESSION['executed']) {
-		$_SESSION['executed'] = true;
-
-		// Luck
-		if ($_SESSION['node'] == 'luck') {
-			$_SESSION['throw'] = rand(1, 6) + rand(1, 6);
-			$_SESSION['luck'] = $_SESSION['throw'] <= $_SESSION['stats'][LUCK][ACT];
-			$_SESSION['options'] = $_SESSION['options_luck'];
-		}
-		
-		// Fight skill
-		if ($_SESSION['node'] == 'fight_skill') {
-			$_SESSION['throw'] = rand(1, 6) + rand(1, 6);
-			$_SESSION['fight_skill'] = $_SESSION['throw'] <= $_SESSION['stats'][FIGHT_SKILL][ACT];
-		}
-
-		// Stats
-		foreach ($data->stats as $stat) {
-			update_stat($stat);
-			
-			if (! check_alive() && $_SESSION['node'] != 'intro') {
-				break;
-			}
-		}
-
-		// Equipment
-		if ($data->equipment->mode == INITIALIZE) {
-			$_SESSION[EQUIPMENT] = array();
-		} else if ($data->equipment->mode == ADD) {
-			$_SESSION[EQUIPMENT] = array_merge($_SESSION[$QUIPMENT], $data->equipment->content);
-		} else if ($data->equipment->mode == REMOVE) {
-			$_SESSION['stats'][EQUIPMENT] = array_diff($_SESSION[EQUIPMENT], $data->equipment->content);
-		}
-		
-		// Check death condition
-		check_alive();
-		
-		if ($data->life == KILL) {
-			$_SESSION['alive'] = false;
-		} else if ($data->life == REVIVE) {
-			$_SESSION['alive'] = true;
-		}
-		
-		header('Location: play.php');
-	}
-
-	
-
 	// Helper functions
-	function update_stat($change) {
-		$value = 0;
-		for ($i = 0; $i < $change->value[THROWS]; $i++) {
-			$value += rand(1, 6);
-		}
-		$value += $change->value[SHIFT];
-
-		$stat = &$_SESSION['stats'][$change->stat];
-		
-		if ($change->mode == INITIALIZE) {
-			$stat[MAX] = $stat[ACT] = $value;
-		} else if ($change->mode == SET) {
-			$stat[ACT] = $value;
-		} else if ($change->mode == ADD) {
-			$stat[ACT] += $value;
-			if ($stat[ACT] < 0) {
-				$stat[ACT] = 0;
-			} else if (IS_BOUNDED[$change->stat] && $stat[ACT] > $stat[MAX]) {
-				$stat[ACT] = $stat[MAX];
-			}
-		} else if ($change->mode == SUBSTRACT) {
-			$stat[ACT] -= $value;
-			if ($stat[ACT] < 0) {
-				$stat[ACT] = 0;
-			} else if (IS_BOUNDED[$change->stat] && $stat[ACT] > $stat[MAX]) {
-				$stat[ACT] = $stat[MAX];
-			}
-		}
-
-	}
-
-	function localized_date($case) {
-		$day = date('j');
-		$month = date('n');
-		$year = date('Y');
-		return $day . '. ' . MONTHS[$case - 1][$month - 1] . ' ' . $year;
-	}
-
 	function conditions_met($option) {
 		$met = true;
 		

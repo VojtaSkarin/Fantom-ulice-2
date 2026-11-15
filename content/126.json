@@ -1,34 +1,27 @@
 {
-    "title_main": "126",
-    "title_middle": [],
-    "story": {
-        "always": [
-            "Přeběhneš ulici, přitiskneš se ke zdi domu a&nbsp;napůl očekáváš, že zazní další výstřel. Srdce ti bije jako splašené, když se pomalu plížíš k&nbsp;rohu budovy a&nbsp;rozhlížíš se kolem. V&nbsp;úzké uličce nikoho nevidíš. Pokročíš za roh, když tu se ozve hlas: &bdquo;OK, tak to by stačilo. Ještě krok a&nbsp;je z&nbsp;tebe cedník. Odkud jsi?&ldquo; Pokud odpovíš, že jsi z&nbsp;New Hope, otoč na <b>274</b>. Odpovíš-li, že jsi osamělý jezdec-zabiják, který nemá stálý domov, otoč na <b>155</b>."
-        ],
-        "survived": [],
-        "died": []
-    },
+    "content": [
+        {
+            "type": "title_main",
+            "text": "126"
+        },
+        {
+            "type": "story",
+            "text": "Přeběhneš ulici, přitiskneš se ke zdi domu a&nbsp;napůl očekáváš, že zazní další výstřel. Srdce ti bije jako splašené, když se pomalu plížíš k&nbsp;rohu budovy a&nbsp;rozhlížíš se kolem. V&nbsp;úzké uličce nikoho nevidíš. Pokročíš za roh, když tu se ozve hlas: &bdquo;OK, tak to by stačilo. Ještě krok a&nbsp;je z&nbsp;tebe cedník. Odkud jsi?&ldquo; Pokud odpovíš, že jsi z&nbsp;New Hope, otoč na <b>274</b>. Odpovíš-li, že jsi osamělý jezdec-zabiják, který nemá stálý domov, otoč na <b>155</b>."
+        }
+    ],
     "options": [
         {
             "node": "274",
-            "description": "Mluvit pravdu",
-            "conditions": []
+            "description": "Mluvit pravdu"
         },
         {
             "node": "155",
-            "description": "Vydávat se za jezdce-zabijáka",
-            "conditions": []
+            "description": "Vydávat se za jezdce-zabijáka"
         }
     ],
-    "image": null,
     "show_hud": true,
-    "notes": [],
+    "stats": [],
+    "equipment": [],
     "options_luck": [],
-    "options_fight_skill": [],
-    "life": "nothing",
-    "equipment": {
-        "mode": "nothing",
-        "content": []
-    },
-    "stats": []
+    "options_fight_skill": []
 }

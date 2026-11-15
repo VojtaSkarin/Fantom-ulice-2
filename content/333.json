@@ -1,32 +1,23 @@
 {
-    "title_main": "333",
-    "title_middle": [],
-    "story": {
-        "always": [
-            "Hoď dvěma kostkami. Pokud je výsledek menší nebo roven tvému UMĚNÍ BOJE, otoč na <b>57</b>. Pokud je výsledek větší než tvé UMĚNÍ BOJE, otoč na <b>86</b>."
-        ],
-        "survived": [],
-        "died": []
-    },
-    "notes": [],
+    "content": [
+        {
+            "type": "title_main",
+            "text": "333"
+        },
+        {
+            "type": "story",
+            "text": "Hoď dvěma kostkami. Pokud je výsledek menší nebo roven tvému UMĚNÍ BOJE, otoč na <b>57</b>. Pokud je výsledek větší než tvé UMĚNÍ BOJE, otoč na <b>86</b>."
+        }
+    ],
     "options": [
         {
             "node": "fight_skill",
-            "description": "MARK_FIGHT_SKILL",
-            "conditions": []
+            "description": "MARK_FIGHT_SKILL"
         }
     ],
-    "options_luck": [],
-    "options_fight_skill": [
-        57,
-        86
-    ],
-    "image": null,
     "show_hud": true,
-    "life": "nothing",
-    "equipment": {
-        "mode": "nothing",
-        "content": []
-    },
-    "stats": []
+    "stats": [],
+    "equipment": [],
+    "options_luck": [],
+    "options_fight_skill": [57, 86]
 }

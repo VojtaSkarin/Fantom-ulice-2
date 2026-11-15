@@ -1,27 +1,23 @@
 {
-    "title_main": "Zkoušení zručnosti",
-    "title_middle": [],
-    "story": {
-        "always": [],
-        "survived": [],
-        "died": []
-    },
-    "notes": [],
+    "content": [
+        {
+            "type": "title_main",
+            "text": "Zkoušení zručnosti"
+        },
+        {
+            "type": "fight_skill_result",
+            "text": ""
+        }
+    ],
     "options": [
         {
             "node": "",
-            "description": "MARK_CONTINUE",
-            "conditions": []
+            "description": "MARK_CONTINUE"
         }
     ],
-    "options_luck": [],
-    "image": null,
     "show_hud": true,
-    "options_fight_skill": [],
-    "life": "nothing",
-    "equipment": {
-        "mode": "nothing",
-        "content": []
-    },
-    "stats": []
+    "stats": [],
+    "equipment": [],
+    "options_luck": [],
+    "options_fight_skill": []
 }

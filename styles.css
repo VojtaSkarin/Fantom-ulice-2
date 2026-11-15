@@ -6,26 +6,29 @@ html {
 
 body {
 	display: flex;
-	align-items: flex-start;
-	justify-content: center;
+	flex-direction: column;
+	justify-content: flex-start;
+	align-items: center;
 }
 
 .page {
 	display: flex;
-	align-items: flex-start;
-	justify-content: center;
+	flex-direction: column;
+	justify-content: flex-start;
+	align-items: center;
 	
 	width: 24rem;
-	border: 1px solid green;
+	/*border: 1px solid green;*/
 }
 
 .page-content {
 	display: flex;
 	flex-direction: column;
+	justify-content: flex-start;
 	align-items: center;
 	
 	width: 95%;	
-	border: 1px solid red;
+	/*border: 1px solid red;*/
 }
 
 /* Signpost table */
@@ -35,7 +38,7 @@ body {
 	font-size: var(--font-size);
 	text-align: center;
 	margin-bottom: 1rem;
-	border: 1px solid;
+	border: 1px solid black;
 }
 
 /* PAGE CONTENT */
@@ -75,7 +78,7 @@ body {
 	margin-bottom: 0.5rem;
 	font-size: 110%;
 	
-	border: 1px solid green;
+	/*border: 1px solid green;*/
 }
 
 /* Text */
@@ -83,7 +86,9 @@ body {
 	text-align: justify;
 	margin-bottom: 1rem;
 	
-	border: 1px solid chocolate;
+	width: 100%;
+	
+	/*border: 1px solid chocolate;*/
 }
 
 .note {
@@ -97,7 +102,7 @@ body {
 	width: 100%;
 	margin-bottom: 1rem;
 	
-	border: 1px solid orange;
+	/*border: 1px solid orange;*/
 }
 
 .image-label {
@@ -105,7 +110,7 @@ body {
 	text-align: center;
 	font-size: 75%;
 	
-	border: 1px solid yellow;
+	/*border: 1px solid yellow;*/
 }
 
 img.qr {
@@ -118,7 +123,7 @@ img.qr {
 	display: flex;
 	justify-content: center;
 	
-	border: 1px solid yellow;
+	/*border: 1px solid yellow;*/
 }
 
 /* Option links */
@@ -126,13 +131,85 @@ img.qr {
 	width: 100%;
 	margin-bottom: 2rem;
 	
-	border: 1px solid blue;
+	/*border: 1px solid blue;*/
 }
 
 .link {
 	margin-bottom: 0.25rem;
 	
-	border: 1px solid red;
+	/*border: 1px solid red;*/
+}
+
+/* HUD */
+.stat-block {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	align-items: flex-start;
+	
+	width: 100%;
+	
+	margin-bottom: 1rem;
+	
+	/*border: 1px solid brown;*/
+}
+
+.stat {
+	display: flex;
+	flex-direction: row;
+	justify-content: flex-start;
+	align-items: center;
+	
+	/*border: 1px solid fuchsia;*/
+}
+
+.image-row {
+	display: flex;
+	flex-direction: row;
+	justify-content: flex-start;
+	align-items: center;
+	
+	margin-left: 0.7ch;
+	
+	/*border: 1px solid lime;*/
+}
+
+.medkit {
+	width: 3ch;
+	margin: 0.1rem;
+	margin-bottom: 0.4rem;
+}
+
+.credit {
+	width: 1.5rem;
+	top: 0.4rem;
+}
+
+.rocket {
+	width: 1.5rem;
+	top: 0.45rem;
+}
+
+.nails {
+	width: 1.5rem;
+	top: 0.4rem;
+}
+
+.oil {
+	width: 1.5rem;
+	top: 0.6rem;
+	margin-left: 0.1rem;
+}
+
+.wheel {
+	width: 1.5rem;
+	top: 0.45rem;
+	margin-left: 0.1rem;
+}
+
+.canister {
+	width: 1.5rem;
+	margin-bottom: 0.3rem;
 }
 
 /*
@@ -141,14 +218,6 @@ div.text-choice {
 	margin: auto;
 	margin-top: 0.75rem;
 	text-align: justify;
-}
-
-div.stat-block {
-	margin: auto;
-	margin-bottom: 1rem;
-}
-
-div.stat {
 }
 
 table {
@@ -187,52 +256,5 @@ td.align-center-shift-pancir {
 
 td.align-right {
 	text-align: right;
-}
-
-img.medkit {
-	width: 3ch;
-	margin: 0.1rem;
-	position: relative;
-	top: 0.4rem;
-}
-
-img.credit {
-	width: 1.5rem;
-	position: relative;
-	top: 0.4rem;
-	left: 0.25rem;
-}
-
-img.rocket {
-	width: 1.5rem;
-	position: relative;
-	top: 0.45rem;
-}
-
-img.nails {
-	width: 1.5rem;
-	position: relative;
-	top: 0.4rem;
-}
-
-img.oil {
-	width: 1.5rem;
-	position: relative;
-	top: 0.6rem;
-	margin-left: 0.1rem;
-}
-
-img.wheel {
-	width: 1.5rem;
-	position: relative;
-	top: 0.45rem;
-	margin-left: 0.1rem;
-}
-
-img.canister {
-	width: 1.5rem;
-	position: relative;
-	top: 0.3rem;
-	margin-left: 0.1rem;
 }
 */

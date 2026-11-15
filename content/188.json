@@ -27,20 +27,8 @@
     "options_luck": [],
     "options_fight_skill": [],
     "image": null,
-    "show_hud": true,
+    "show_hud": false,
     "life": "nothing",
-    "stats": [
-        {
-            "stat": "fuel",
-            "mode": "substract",
-            "value": [
-                0,
-                1
-            ]
-        }
-    ],
-    "equipment": {
-        "mode": "nothing",
-        "content": []
-    }
+    "stats": [],
+    "equipment": []
 }

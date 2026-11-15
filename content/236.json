@@ -1,29 +1,23 @@
 {
-    "title_main": "236",
-    "title_middle": [],
-    "story": {
-        "always": [
-            "Muž se na tebe podívá, odplivne si a&nbsp;vzkřikne: &bdquo;Povídám tas, ty špinavý vrahu!&ldquo; Nemáš na výběr, musíš ho poslechnout (otoč na <b>333</b>)."
-        ],
-        "survived": [],
-        "died": []
-    },
-    "notes": [],
+    "content": [
+        {
+            "type": "title_main",
+            "text": "236"
+        },
+        {
+            "type": "story",
+            "text": "Muž se na tebe podívá, odplivne si a&nbsp;vzkřikne: &bdquo;Povídám tas, ty špinavý vrahu!&ldquo; Nemáš na výběr, musíš ho poslechnout (otoč na <b>333</b>)."
+        }
+    ],
     "options": [
         {
             "node": "333",
-            "description": "MARK_TURN",
-            "conditions": []
+            "description": "MARK_TURN"
         }
     ],
-    "options_luck": [],
-    "image": null,
     "show_hud": true,
-    "options_fight_skill": [],
-    "life": "nothing",
-    "equipment": {
-        "mode": "nothing",
-        "content": []
-    },
-    "stats": []
+    "stats": [],
+    "equipment": [],
+    "options_luck": [],
+    "options_fight_skill": []
 }

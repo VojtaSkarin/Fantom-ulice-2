@@ -1,57 +1,27 @@
 {
-    "title_main": "86",
-    "title_middle": [],
-    "story": {
-        "always": [
-            "Ještě ani nestačíš vytáhnout revolver z&nbsp;pouzdra, když cizinec stiskne spoušť své brokovnice. Zahlédneš obláček dýmu a&nbsp;v&nbsp;tentýž okamžik ucítíš bolest v&nbsp;pravém stehně. Jsi vržen na zeď a&nbsp;když se hroutíš k&nbsp;zemi, zní ti v&nbsp;uších zvuk výstřelu. Hoď jednou kostkou, přičti 2 a&nbsp;výsledek odečti od své STAMINY."
-        ],
-        "survived": [
-            "Muž se otočí a&nbsp;odchází; nechává tě tu napospas psům. Pokud chceš použít Med-Kit a&nbsp;hned ošetřit své zranění, otoč na <b>38</b>. Pokud se chceš doplazit do bezpečí svého auta, otoč na <b>256</b>."
-        ],
-        "died": [
-            "Zásah z brokovnice tě usmrtil."
-        ]
-    },
-    "notes": [],
-    "options": [
+    "content": [
         {
-            "node": "38",
-            "description": "Použít Med-Kit",
-            "conditions": [
-                {
-                    "type": "Med_Kit",
-                    "value": 1
-                }
-            ]
+            "type": "title_main",
+            "text": "86"
         },
         {
-            "node": "256",
-            "description": "Odplazit se k autu",
-            "conditions": [
-                {
-                    "type": "Med_Kit",
-                    "value": 1
-                }
-            ]
+            "type": "story",
+            "text": "Ještě ani nestačíš vytáhnout revolver z&nbsp;pouzdra, když cizinec stiskne spoušť své brokovnice. Zahlédneš obláček dýmu a&nbsp;v&nbsp;tentýž okamžik ucítíš bolest v&nbsp;pravém stehně. Jsi vržen na zeď a&nbsp;když se hroutíš k&nbsp;zemi, zní ti v&nbsp;uších zvuk výstřelu. Hoď jednou kostkou, přičti 2 a&nbsp;výsledek odečti od své STAMINY. Muž se otočí a&nbsp;odchází; nechává tě tu napospas psům. Pokud chceš použít Med-Kit a&nbsp;hned ošetřit své zranění, otoč na <b>38</b>. Pokud se chceš doplazit do bezpečí svého auta, otoč na <b>256</b>."
         }
     ],
-    "options_luck": [],
-    "options_fight_skill": [],
-    "image": null,
-    "show_hud": true,
-    "life": "nothing",
-    "equipment": {
-        "mode": "nothing",
-        "content": []
-    },
-    "stats": [
+    "options": [
         {
-            "stat": "stamina",
-            "mode": "substract",
-            "value": [
-                1,
-                2
-            ]
+            "node": "126",
+            "description": "Zjistit, co se děje"
+        },
+        {
+            "node": "34",
+            "description": "Odjet z města"
         }
-    ]
+    ],
+    "show_hud": true,
+    "stats": [],
+    "equipment": [],
+    "options_luck": [],
+    "options_fight_skill": []
 }

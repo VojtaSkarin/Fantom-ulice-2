@@ -16,14 +16,11 @@
             "conditions": []
         }
     ],
-    "options_luck": [227, 116],
+    "options_luck": [],
     "options_fight_skill": [],
     "image": null,
-    "show_hud": true,
+    "show_hud": false,
     "life": "nothing",
     "stats": [],
-    "equipment": {
-        "mode": "nothing",
-        "content": []
-    }
+    "equipment": []
 }

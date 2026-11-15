@@ -1,32 +1,26 @@
 {
-    "title_main": "219",
-    "title_middle": [],
-    "story": {
-        "always": [
-            "Rychle mu řekneš, že jsi jeho ženu a&nbsp;syna nezabil. <i>Zkus své štěstí.</i> Pokud máš štěstí, otoč na <b>288</b>. Máš-li smůlu, otoč na <b>236</b>."
-        ],
-        "survived": [],
-        "died": []
-    },
+    "content": [
+        {
+            "type": "title_main",
+            "text": "219"
+        },
+        {
+            "type": "story",
+            "text": "Rychle mu řekneš, že jsi jeho ženu a&nbsp;syna nezabil. <i>Zkus své štěstí.</i> Pokud máš štěstí, otoč na <b>288</b>. Máš-li smůlu, otoč na <b>236</b>."
+        }
+    ],
     "options": [
         {
             "node": "luck",
-            "description": "MARK_LUCK",
-            "conditions": []
+            "description": "MARK_LUCK"
         }
     ],
-    "options_luck": [
-        "288",
-        "236"
-    ],
-    "image": null,
     "show_hud": true,
-    "notes": [],
-    "options_fight_skill": [],
-    "life": "nothing",
-    "equipment": {
-        "mode": "nothing",
-        "content": []
-    },
-    "stats": []
+    "stats": [],
+    "equipment": [],
+    "options_luck": [
+        288,
+        236
+    ],
+    "options_fight_skill": []
 }

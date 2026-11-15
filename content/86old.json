@@ -1,0 +1,32 @@
+{
+        "survived": [
+            
+        ],
+        "died": [
+            "Zásah z brokovnice tě usmrtil."
+        ]
+    },
+    "notes": [],
+    "options": [
+        {
+            "node": "38",
+            "description": "Použít Med-Kit",
+            "conditions": [
+                {
+                    "type": "Med_Kit",
+                    "value": 1
+                }
+            ]
+        },
+        {
+            "node": "256",
+            "description": "Odplazit se k autu",
+            "conditions": [
+                {
+                    "type": "Med_Kit",
+                    "value": 1
+                }
+            ]
+        }
+    ],
+}

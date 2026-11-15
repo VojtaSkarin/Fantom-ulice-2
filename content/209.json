@@ -15,60 +15,8 @@
     "options_luck": [],
     "options_fight_skill": [],
     "image": null,
-    "show_hud": true,
+    "show_hud": false,
     "life": "kill",
-    "stats": [
-        {
-            "stat": "credits",
-            "mode": "set",
-            "value": [
-                0,
-                0
-            ]
-        },
-        {
-            "stat": "rockets",
-            "mode": "set",
-            "value": [
-                0,
-                0
-            ]
-        },
-        {
-            "stat": "nails",
-            "mode": "set",
-            "value": [
-                0,
-                0
-            ]
-        },
-        {
-            "stat": "oil",
-            "mode": "set",
-            "value": [
-                0,
-                0
-            ]
-        },
-        {
-            "stat": "wheels",
-            "mode": "set",
-            "value": [
-                0,
-                0
-            ]
-        },
-        {
-            "stat": "fuel",
-            "mode": "set",
-            "value": [
-                0,
-                0
-            ]
-        }
-    ],
-    "equipment": {
-        "mode": "nothing",
-        "content": []
-    }
+    "stats": [],
+    "equipment": []
 }
