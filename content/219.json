@@ -16,7 +16,7 @@
         {
             "node": "luck",
             "description": "MARK_LUCK",
-            "condition": []
+            "conditions": []
         }
     ],
     "show_hud": true,

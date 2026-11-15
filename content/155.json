@@ -16,12 +16,12 @@
         {
             "node": "219",
             "description": "Promluvit si s mužem",
-            "condition": []
+            "conditions": []
         },
         {
             "node": "333",
             "description": "Tasit zbraň",
-            "condition": []
+            "conditions": []
         }
     ],
     "show_hud": true,

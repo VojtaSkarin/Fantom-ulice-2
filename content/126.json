@@ -16,12 +16,12 @@
         {
             "node": "274",
             "description": "Mluvit pravdu",
-            "condition": []
+            "conditions": []
         },
         {
             "node": "155",
             "description": "Vydávat se za jezdce-zabijáka",
-            "condition": []
+            "conditions": []
         }
     ],
     "show_hud": true,

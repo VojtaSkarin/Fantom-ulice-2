@@ -27,9 +27,5 @@ foreach (scandir($path) as $file) {
 }
 
 function add_content(&$object) {
-	foreach($object->options as &$option) {
-		$option->conditions = $option->condition;
-		unset($option->condition);
-	}
 }
 ?>

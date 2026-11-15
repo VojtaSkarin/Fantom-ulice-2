@@ -13,14 +13,12 @@
         {
             "node": "209",
             "description": "Odevzdat klíče a&nbsp;kredity",
-            "conditions": [],
-            "condition": []
+            "conditions": []
         },
         {
             "node": "48",
             "description": "Bojovat",
-            "conditions": [],
-            "condition": []
+            "conditions": []
         }
     ],
     "options_luck": [],

@@ -16,12 +16,12 @@
         {
             "node": "302",
             "description": "Promluvit si s dívkou",
-            "condition": []
+            "conditions": []
         },
         {
             "node": "167",
             "description": "Odjet",
-            "condition": []
+            "conditions": []
         }
     ],
     "show_hud": true,

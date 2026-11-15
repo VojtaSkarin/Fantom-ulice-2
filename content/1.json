@@ -20,12 +20,12 @@
         {
             "node": "126",
             "description": "Zjistit, co se děje",
-            "condition": []
+            "conditions": []
         },
         {
             "node": "34",
             "description": "Odjet z města",
-            "condition": []
+            "conditions": []
         }
     ],
     "show_hud": true,

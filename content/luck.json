@@ -12,7 +12,7 @@
         {
             "node": "",
             "description": "MARK_CONTINUE",
-            "condition": []
+            "conditions": []
         }
     ],
     "show_hud": true,

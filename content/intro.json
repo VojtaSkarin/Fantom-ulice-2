@@ -13,10 +13,10 @@
         {
             "node": "intro-1",
             "description": "MARK_NEXT",
-            "condition": []
+            "conditions": []
         }
     ],
-    "show_hud": true,
+    "show_hud": false,
     "stats": [
         {
             "stat": "fight_skill",

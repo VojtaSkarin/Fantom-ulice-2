@@ -13,8 +13,7 @@
         {
             "node": "luck",
             "description": "MARK_LUCK",
-            "conditions": [],
-            "condition": []
+            "conditions": []
         }
     ],
     "options_luck": [],

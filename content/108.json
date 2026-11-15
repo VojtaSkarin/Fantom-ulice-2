@@ -13,8 +13,7 @@
         {
             "node": "89",
             "description": "MARK_TURN",
-            "conditions": [],
-            "condition": []
+            "conditions": []
         }
     ],
     "options_luck": [],

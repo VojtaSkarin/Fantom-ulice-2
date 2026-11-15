@@ -38,7 +38,7 @@
         {
             "node": "1",
             "description": "<i>A nyní otoč stránku</i>",
-            "condition": []
+            "conditions": []
         }
     ],
     "show_hud": false,

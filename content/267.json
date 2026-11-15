@@ -13,14 +13,12 @@
         {
             "node": "195",
             "description": "Prohledat sanitku",
-            "conditions": [],
-            "condition": []
+            "conditions": []
         },
         {
             "node": "22",
             "description": "Odjet",
-            "conditions": [],
-            "condition": []
+            "conditions": []
         }
     ],
     "options_luck": [],

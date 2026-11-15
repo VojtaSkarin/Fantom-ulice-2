@@ -38,7 +38,7 @@
         {
             "node": "intro-3",
             "description": "MARK_NEXT",
-            "condition": []
+            "conditions": []
         }
     ],
     "show_hud": false,

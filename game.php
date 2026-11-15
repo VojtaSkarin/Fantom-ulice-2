@@ -136,6 +136,7 @@
 		
 		try {
 			$data = json_decode($sanitized, null, 512, JSON_THROW_ON_ERROR);
+			
 		} catch (Exception $e) {
 			echo "<div style=\"color: red; font-size: 40; font-weight: bold; text-transform: uppercase;\" >".$e->getMessage()."</div>";
 		}
@@ -170,10 +171,6 @@
 		// Stats
 		foreach ($data->stats as $stat) {
 			update_stat($stat);
-			
-			/*if (! check_alive() && $_SESSION['node'] != 'intro') {
-				break;
-			}*/
 		}
 		
 		// Check and update death condition
@@ -198,15 +195,6 @@
 			echo "</div>\n\n";
 			
 		// STORY
-	/*if (! empty($data->story->survived) && ! empty($data->story->died)) {
-		if ($_SESSION['alive']) {
-			$paragraphs[count($paragraphs) - 1] .= " " . $data->story->survived[0];
-		$paragraphs = array_merge($paragraphs, array_slice($data->story->survived, 1));
-		} else {
-			$paragraphs = array_merge($paragraphs, $data->story->died);
-		}
-	}*/
-
 		} else if ($content->type == STORY) {
 			if ($content->show == ALWAYS ||
 				($content->show == SURVIVED && $_SESSION['alive']) ||
@@ -488,25 +476,25 @@
 		function update_stat($change) {
 			// Update LIFE
 			if ($change->stat == LIFE) {
-				if ($data->life == REVIVE) {
+				if ($change->value == REVIVE) {
 					$_SESSION['alive'] = true;
 					
-				} else if ($data->life == KILL) {
+				} else if ($change->value == KILL) {
 					$_SESSION['alive'] = false;
 				}
 			// Update EQUIPMENT
 			} else if ($change->stat == EQUIPMENT) {
-				foreach ($data->equipment as $equipment) {
-					if ($equipment->mode = SET) {
-						$_SESSION[EQUIPMENT] = $equipment->content;
-					} /*else if ($data->equipment->mode == INITIALIZE) {
+				//foreach ($data->equipment as $equipment) {
+				if ($change->mode = SET) {
+					$_SESSION[EQUIPMENT] = $change->content;
+				} /*else if ($data->equipment->mode == INITIALIZE) {
 						$_SESSION[EQUIPMENT] = array();
 					} else if ($data->equipment->mode == ADD) {
 						$_SESSION[EQUIPMENT] = array_merge($_SESSION[$QUIPMENT], $data->equipment->content);
 					} else if ($data->equipment->mode == REMOVE) {
 						$_SESSION['stats'][EQUIPMENT] = array_diff($_SESSION[EQUIPMENT], $data->equipment->content);
-					}*/
-				}
+					}
+				}*/
 			// Update everything else
 			} else {
 				$stat = &$_SESSION['stats'][$change->stat];
@@ -554,7 +542,6 @@
 				if ($condition->type == MED_KIT) {
 					$met = $met && $_SESSION['stats'][MED_KIT][ACT] >= $condition->value;
 				}
-				echo BOOL_TO_INDEX($met);
 			}
 			
 			return $met;

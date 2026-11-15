@@ -37,17 +37,17 @@
         {
             "node": "38",
             "description": "Použít Med-Kit",
-            "condition": [
-				{
+            "conditions": [
+                {
                     "type": "med_kit",
                     "value": 1
                 }
-			]
+            ]
         },
         {
             "node": "256",
             "description": "Odplazit se k autu",
-            "condition": []
+            "conditions": []
         }
     ],
     "show_hud": true,

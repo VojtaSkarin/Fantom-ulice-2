@@ -16,7 +16,7 @@
         {
             "node": "fight_skill",
             "description": "MARK_FIGHT_SKILL",
-            "condition": []
+            "conditions": []
         }
     ],
     "show_hud": true,

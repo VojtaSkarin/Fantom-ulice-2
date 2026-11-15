@@ -13,14 +13,12 @@
         {
             "node": "176",
             "description": "Vystřelit na psa",
-            "conditions": [],
-            "condition": []
+            "conditions": []
         },
         {
             "node": "374",
             "description": "Tasit nůž",
-            "conditions": [],
-            "condition": []
+            "conditions": []
         }
     ],
     "options_luck": [],

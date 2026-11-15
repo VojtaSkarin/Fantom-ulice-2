@@ -16,14 +16,12 @@
         {
             "node": "341",
             "description": "Jet na východ",
-            "conditions": [],
-            "condition": []
+            "conditions": []
         },
         {
             "node": "66",
             "description": "Jet na západ",
-            "conditions": [],
-            "condition": []
+            "conditions": []
         }
     ],
     "options_luck": [],

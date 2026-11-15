@@ -16,7 +16,7 @@
         {
             "node": "34",
             "description": "MARK_TURN",
-            "condition": []
+            "conditions": []
         }
     ],
     "show_hud": true,

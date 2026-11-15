@@ -13,8 +13,7 @@
         {
             "node": "fight_skill",
             "description": "MARK_FIGHT_SKILL",
-            "conditions": [],
-            "condition": []
+            "conditions": []
         }
     ],
     "options_luck": [],

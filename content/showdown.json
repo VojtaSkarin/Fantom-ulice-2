@@ -11,8 +11,7 @@
         {
             "node": "intro-1",
             "description": "<i>Další stránka</i>",
-            "conditions": [],
-            "condition": []
+            "conditions": []
         }
     ],
     "options_luck": [],
