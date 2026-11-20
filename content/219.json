@@ -16,14 +16,13 @@
         {
             "node": "luck",
             "description": "MARK_LUCK",
-            "conditions": []
+            "conditions": [],
+            "target": [
+                288,
+                236
+            ]
         }
     ],
     "show_hud": true,
-    "stats": [],
-    "options_luck": [
-        288,
-        236
-    ],
-    "options_fight_skill": []
+    "stats": []
 }

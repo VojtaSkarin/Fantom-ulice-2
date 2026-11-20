@@ -1,6 +1,4 @@
-<div class="title-main">
-350
-</div>
+
 
 <?php
 $_SESSION['pocet_zasahu'] = 0;
@@ -32,22 +30,3 @@ $_SESSION['nepritel'] = [
 ];
 ?>
 
-<div class="text">
-Tvůj výstřel mine, pes se přiblíží a&nbsp;skočí po tobě. Rychle vytáhneš nůž a&nbsp;bráníš se.
-</div>
-
-<?php
-include 'enemy-table.php';
-?>
-
-<div class="text">
-K&nbsp;rozhodnutí tohoto souboje (až do smrti) použij pravidla pro boj tváří v&nbsp;tvář. Tvůj nůž i&nbsp;psovi tesáky působí zranění za 2&nbsp;body STAMINY. Pokud zvítězíš, otoč na <b>89</b>.
-</div>
-
-<div class="link">
-<a href="game.php?action=1">Bojovat se psem</a>
-</div>
-
-<?php
-include 'post.php';
-?>

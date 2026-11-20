@@ -1,25 +1,31 @@
 {
-    "title_main": null,
-    "title_middle": [],
-    "story": {
-        "always": [
-            ""
-        ],
-        "survived": [],
-        "died": []
-    },
-    "notes": [],
+    "content": [
+        {
+            "type": "title_main",
+            "text": "350"
+        },
+        {
+            "type": "story",
+            "text": "Tvůj výstřel mine, pes se přiblíží a&nbsp;skočí po tobě. Rychle vytáhneš nůž a&nbsp;bráníš se.",
+            "start_tag": true,
+            "end_tag": true,
+            "show": "always"
+        },
+        {
+            "type": "story",
+            "text": "K&nbsp;rozhodnutí tohoto souboje (až do smrti) použij pravidla pro boj tváří v&nbsp;tvář. Tvůj nůž i&nbsp;psovi tesáky působí zranění za 2&nbsp;body STAMINY. Pokud zvítězíš, otoč na <b>89</b>.",
+            "start_tag": true,
+            "end_tag": true,
+            "show": "always"
+        }
+    ],
     "options": [
         {
-            "node": "intro-1",
-            "description": "<i>Další stránka</i>",
+            "node": "fight",
+            "description": "Bojovat se psem",
             "conditions": []
         }
     ],
-    "options_luck": [],
-    "options_fight_skill": [],
-    "image": null,
-    "show_hud": false,
-    "stats": [],
-    "content": null
+    "show_hud": true,
+    "stats": []
 }

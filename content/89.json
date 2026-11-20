@@ -1,14 +1,17 @@
 {
-    "title_main": "89",
-    "title_middle": [],
-    "story": {
-        "always": [
-            "Usoudíš, že toto město je příliš nebezpečné na to, abys v&nbsp;něm zůstával déle, a&nbsp;kulháš zpátky ke svému Interceptoru. Když nastartuješ, pustíš spojku a&nbsp;vyjedeš z&nbsp;města, hned se cítíš lépe (otoč na <b>34</b>)."
-        ],
-        "survived": [],
-        "died": []
-    },
-    "notes": [],
+    "content": [
+        {
+            "type": "title_main",
+            "text": "89"
+        },
+        {
+            "type": "story",
+            "text": "Usoudíš, že toto město je příliš nebezpečné na to, abys v&nbsp;něm zůstával déle, a&nbsp;kulháš zpátky ke svému Interceptoru. Když nastartuješ, pustíš spojku a&nbsp;vyjedeš z&nbsp;města, hned se cítíš lépe (otoč na <b>34</b>).",
+            "start_tag": true,
+            "end_tag": true,
+            "show": "always"
+        }
+    ],
     "options": [
         {
             "node": "34",
@@ -16,10 +19,6 @@
             "conditions": []
         }
     ],
-    "options_luck": [],
-    "options_fight_skill": [],
-    "image": null,
-    "show_hud": false,
-    "stats": [],
-    "content": null
+    "show_hud": true,
+    "stats": []
 }

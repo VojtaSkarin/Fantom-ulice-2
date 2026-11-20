@@ -19,6 +19,10 @@
     "show_hud": false,
     "stats": [
         {
+            "stat": "life",
+            "value": "revive"
+        },
+		{
             "stat": "fight_skill",
             "mode": "initialize",
             "value": [
@@ -127,15 +131,9 @@
             ]
         },
         {
-            "stat": "life",
-            "value": "revive"
-        },
-        {
             "stat": "equipment",
             "mode": "set",
             "content": []
         }
-    ],
-    "options_luck": [],
-    "options_fight_skill": []
+    ]
 }

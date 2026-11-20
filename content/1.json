@@ -29,7 +29,5 @@
         }
     ],
     "show_hud": true,
-    "stats": [],
-    "options_luck": [],
-    "options_fight_skill": []
+    "stats": []
 }

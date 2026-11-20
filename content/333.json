@@ -16,14 +16,13 @@
         {
             "node": "fight_skill",
             "description": "MARK_FIGHT_SKILL",
-            "conditions": []
+            "conditions": [],
+            "target": [
+                57,
+                86
+            ]
         }
     ],
     "show_hud": true,
-    "stats": [],
-    "options_luck": [],
-    "options_fight_skill": [
-        57,
-        86
-    ]
+    "stats": []
 }

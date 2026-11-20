@@ -1,25 +1,31 @@
 {
-    "title_main": "167",
-    "title_middle": [],
-    "story": {
-        "always": [
-            ""
-        ],
-        "survived": [],
-        "died": []
-    },
-    "notes": [],
+    "content": [
+        {
+            "type": "title_main",
+            "text": "167"
+        },
+        {
+            "type": "story",
+            "text": "Dálnice je dost široká, abys mohl zvýšit rychlost bez nebezpečí, že se budeš muset vyhýbat opuštěným autům. Je vzrušující jet tak rychle bez obav, že tě zadrží policie za porušování pravidel silničního provozu. Usměješ se, když dosáhneš stodevadesátikilometrové rychlosti, ale tvá spokojenost trvá jen krátce: náhle spatříš červený Chevrolet, opancéřovaný ocelovými deskami, mířící přímo na tebe. V&nbsp;malé věžičce na střeše někdo sedí - kulometčík. Pomyslíš si, že mít tehdy potíže s&nbsp;policií nebylo zas tak špatné ve srovnání s&nbsp;tím, co tě čeká. Zhluboka se nadechneš a&nbsp;položíš prst na spoušť kulometu.",
+            "start_tag": true,
+            "end_tag": true,
+            "show": "always"
+        },
+        {
+            "type": "story",
+            "text": "Pokud se ti podaří v&nbsp;tomto souboji vozidel Chevrolet zničit, otoč na <b>188</b>.",
+            "start_tag": true,
+            "end_tag": true,
+            "show": "always"
+        }
+    ],
     "options": [
         {
-            "node": "intro-1",
-            "description": "<i>Další stránka</i>",
+            "node": "fight",
+            "description": "Bojovat s chevroletem",
             "conditions": []
         }
     ],
-    "options_luck": [],
-    "options_fight_skill": [],
-    "image": null,
-    "show_hud": false,
-    "stats": [],
-    "content": null
+    "show_hud": true,
+    "stats": []
 }

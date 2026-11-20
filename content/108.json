@@ -1,14 +1,17 @@
 {
-    "title_main": "108",
-    "title_middle": [],
-    "story": {
-        "always": [
-            "K&nbsp;tvému velkému ulehčení jsi mířil přesně a&nbsp;pes je na místě mrtev. Otoč na <b>89</b>."
-        ],
-        "survived": [],
-        "died": []
-    },
-    "notes": [],
+    "content": [
+        {
+            "type": "title_main",
+            "text": "108"
+        },
+        {
+            "type": "story",
+            "text": "K&nbsp;tvému velkému ulehčení jsi mířil přesně a&nbsp;pes je na místě mrtev. Otoč na <b>89</b>.",
+            "start_tag": true,
+            "end_tag": true,
+            "show": "always"
+        }
+    ],
     "options": [
         {
             "node": "89",
@@ -16,10 +19,6 @@
             "conditions": []
         }
     ],
-    "options_luck": [],
-    "options_fight_skill": [],
-    "image": null,
-    "show_hud": false,
-    "stats": [],
-    "content": null
+    "show_hud": true,
+    "stats": []
 }

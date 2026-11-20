@@ -19,13 +19,11 @@
     "stats": [
         {
             "stat": "luck",
-            "mode": "change",
+            "mode": "substract",
             "value": [
                 0,
-                -1
+                1
             ]
         }
-    ],
-    "options_luck": [],
-    "options_fight_skill": []
+    ]
 }

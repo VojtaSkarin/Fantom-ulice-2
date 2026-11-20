@@ -1,18 +1,38 @@
 {
-    "title_main": "256",
-    "title_middle": [],
-    "story": {
-        "always": [
-            "Ačkoli ošklivě krvácíš, podaří se ti dostat se ke svému autu. Ztrácíš další 1&nbsp;bod STAMINY."
-        ],
-        "survived": [
-            "Sesuneš se na sedadlo a&nbsp;otevřeš jeden z&nbsp;balíčků v&nbsp;Med-Kitu. Zanedlouho jsou tvé rány ošetřeny - vyjmeš broky, nastříkáš vrstvu syntetické pokožky a&nbsp;zakryješ obvazem. Když nastartuješ, pustíš spojku a&nbsp;vyjedeš z&nbsp;města, hned se cítíš lépe (otoč na <b>34</b>)."
-        ],
-        "died": [
-            "Vykrvácel jsi."
-        ]
-    },
-    "notes": [],
+    "content": [
+        {
+            "type": "title_main",
+            "text": "256"
+        },
+        {
+            "type": "story",
+            "text": "Ačkoli ošklivě krvácíš, podaří se ti dostat se ke svému autu. Ztrácíš další 1&nbsp;bod STAMINY.",
+            "start_tag": true,
+            "end_tag": false,
+            "show": "always"
+        },
+        {
+            "type": "story",
+            "text": "Sesuneš se na sedadlo a&nbsp;otevřeš jeden z&nbsp;balíčků v&nbsp;Med-Kitu. Zanedlouho jsou tvé rány ošetřeny - vyjmeš broky, nastříkáš vrstvu syntetické pokožky a&nbsp;zakryješ obvazem. Když nastartuješ, pustíš spojku a&nbsp;vyjedeš z&nbsp;města, hned se cítíš lépe (otoč na <b>34</b>).",
+            "start_tag": false,
+            "end_tag": true,
+            "show": "survived"
+        },
+        {
+            "type": "story",
+            "text": "",
+            "start_tag": false,
+            "end_tag": true,
+            "show": "died"
+        },
+        {
+            "type": "story",
+            "text": "Vykrvácel jsi.",
+            "start_tag": true,
+            "end_tag": true,
+            "show": "died"
+        }
+    ],
     "options": [
         {
             "node": "34",
@@ -20,10 +40,31 @@
             "conditions": []
         }
     ],
-    "options_luck": [],
-    "options_fight_skill": [],
-    "image": null,
-    "show_hud": false,
-    "stats": [],
-    "content": null
+    "show_hud": true,
+    "stats": [
+		{
+			"stat": "stamina",
+			"mode": "substract",
+			"value": [
+				0,
+				1
+			]
+		},
+		{
+			"stat": "med_kit",
+			"mode": "substract",
+			"value": [
+				0,
+				1
+			]
+		},
+		{
+			"stat": "stamina",
+			"mode": "add",
+			"value": [
+				0,
+				4
+			]
+		}
+	]
 }

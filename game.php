@@ -101,9 +101,10 @@
 	if (array_key_exists('goto', $_GET)) {
 		$_SESSION['node'] = $_GET['goto'];
 		$_SESSION['executed'] = false;
-		//header('Location: game.php');
-	}
 		
+		header('Location: game.php');
+	}
+	
 	// ACTION Process player's commands
 	if (array_key_exists('action', $_GET)) {
 		$valid = true;
@@ -145,11 +146,6 @@
 	// JSON is loaded AFTER command processing
 	if ($data != null) {
 		$_SESSION['options'] = $data->options;
-		
-		if (! in_array($_SESSION['node'], OVERRIDE_OPTIONS)) {
-			$_SESSION['options_luck'] = $data->options_luck;
-			$_SESSION['options_fight_skill'] = $data->options_fight_skill;
-		}
 	}
 	
 	// On first loading actions
@@ -171,10 +167,12 @@
 		// Stats
 		foreach ($data->stats as $stat) {
 			update_stat($stat);
+			
+			// Check and update death condition
+			if (! check_alive() && $_SESSION['node'] != 'intro') {
+				break;
+			}
 		}
-		
-		// Check and update death condition
-		check_alive();
 		
 		header('Location: game.php');
 	}
@@ -252,6 +250,11 @@
 		
 		if ($_SESSION['alive']) {
 			foreach ($data->options as $i => $option) {
+				// If option is to check luck or fight-skill, target has to ba saved to $_SESSION
+				if (! in_array($_SESSION['node'], OVERRIDE_OPTIONS) && ! empty($option->target)) {
+					$_SESSION['options_luck'] = $_SESSION['options_fight_skill'] = $option->target;
+				}
+		
 				if (! conditions_met($option)) {
 					continue;
 				}
@@ -279,6 +282,7 @@
 		echo "<div class=\"stat-block\">\n";
 		echo "<i>Node: " . $_SESSION['node'] . "</i>\n";
 		echo "<i>Life: " . ($_SESSION['alive'] ? 'Alive' : 'Deceased') . "</i>\n";
+		echo "<i>Med-kit: " . $_SESSION['stats'][MED_KIT][ACT] . "</i>\n";
 		echo "</div>\n\n";
 	}
 	
@@ -321,7 +325,7 @@
 		}
 		
 		if ($medkit < 1) {
-			echo "žádné";
+			echo "žádný";
 		}
 		
 		echo "</div>\n";
@@ -532,7 +536,7 @@
 		}
 
 		function check_alive() {
-			return $_SESSION['alive'] = $_SESSION['stats'][STAMINA][ACT] > 0 && $_SESSION['stats'][ARMOUR][ACT] > 0;
+			return $_SESSION['alive'] = $_SESSION['alive'] && $_SESSION['stats'][STAMINA][ACT] > 0 && $_SESSION['stats'][ARMOUR][ACT] > 0;
 		}
 		
 		function conditions_met($option) {

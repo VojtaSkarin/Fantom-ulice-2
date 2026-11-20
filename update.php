@@ -27,5 +27,6 @@ foreach (scandir($path) as $file) {
 }
 
 function add_content(&$object) {
+	
 }
 ?>
