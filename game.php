@@ -27,6 +27,7 @@
 		define('TITLE_MAIN', 'title_main');
 		define('TITLE_MIDDLE', 'title_middle');
 		define('STORY', 'story');
+		define('ENEMY_TABLE', 'enemy_table');
 		define('NOTE', 'note');
 		define('IMAGE', 'image');
 		define('LUCK_RESULT', 'luck_result');
@@ -89,6 +90,8 @@
 
 		define('BOOL_TO_INDEX', array(true => 0, false => 1));
 		define('OVERRIDE_OPTIONS', array('luck', 'fight_skill'));
+		
+		define('NOMINATIVE', 0);
 	}
 
 	// Initialize on fresh start
@@ -207,6 +210,37 @@
 					echo "</div>\n\n";
 				}
 			}
+		
+		// ENEMY TABLE
+		} else if ($content->type == ENEMY_TABLE) {
+			// Save enemy table
+			$_SESSION['enemy_table'] = $content->enemies;
+			
+			echo "<table class=\"enemy_table\">\n";
+			
+			// Header
+			echo "<thead>\n";
+			echo "<tr>\n";
+			echo "<th></td>\n";
+			echo "<th class=\"align_center normal\">UMĚNÍ BOJE</td>\n";
+			echo "<th class=\"align_right normal\">STAMINA</td>\n";
+			echo "</tr>\n";
+			echo "</thead>\n";
+			
+			// Body
+			echo "<tbody>\n";
+			
+			foreach ($content->enemies as $enemy) {
+				echo "<tr>\n";
+				echo "<td class=\"align_left\">\n" . $enemy->name[NOMINATIVE] . "</td>\n";
+				echo "<td class=\"align_center\">\n" . $enemy->attack_power . "</td>\n";
+				echo "<td class=\"align_center shift_stamina\">\n" . $enemy->stamina_act . "/" . $enemy->stamina_max . "</td>\n";
+				echo "</tr>\n";
+			}
+			
+			echo "</tbody>\n";
+			
+			echo "</table>\n";
 	
 		// NOTE
 		} else if ($content->type == NOTE) {

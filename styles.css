@@ -17,7 +17,7 @@ body {
 	justify-content: flex-start;
 	align-items: center;
 	
-	width: 24rem;
+	width: 26rem;
 	/*border: 1px solid green;*/
 }
 
@@ -27,7 +27,7 @@ body {
 	justify-content: flex-start;
 	align-items: center;
 	
-	width: 95%;	
+	width: 24rem;	
 	/*border: 1px solid red;*/
 }
 
@@ -212,33 +212,43 @@ img.qr {
 	margin-bottom: 0.3rem;
 }
 
-/*
+.enemy_table {
+	table-layout: fixed; /* equal columns width */
+	width: 100%;
+	font-size: var(--font-size);
+	margin-bottom: 1.1rem;
+}
 
+.shift_stamina {
+	padding-left: 3.2rem;
+}
+
+.align_left {
+	text-align: left;
+}
+
+.align_center {
+	text-align: center;
+}
+
+.align_right {
+	text-align: right;
+}
+
+.normal {
+	font-weight: normal;
+}
+
+/*
 div.text-choice {
 	margin: auto;
 	margin-top: 0.75rem;
 	text-align: justify;
 }
 
-table {
-	width: 100%;
-	margin: auto;
-}
-
-table.enemies {
-	table-layout: fixed;
-	margin: auto;
-	font-size: var(--font-size);
-	margin-bottom: 1rem;
-}
-
 table.target-choice {
 	margin: auto;
 	font-size: var(--font-size);
-	text-align: center;
-}
-
-td.align-center {
 	text-align: center;
 }
 
@@ -252,9 +262,5 @@ td.align-center-shift-pancir {
 	text-align: center;
 	position: relative;
 	left: 2rem;
-}
-
-td.align-right {
-	text-align: right;
 }
 */
