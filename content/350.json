@@ -19,8 +19,7 @@
 				"gender": true,
 				"attack_power": 7,
 				"weapon": 2,
-				"stamina_act": 5,
-				"stamina_max": 5
+				"stamina": 5
 			}]
 		},
         {

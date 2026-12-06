@@ -234,7 +234,7 @@
 				echo "<tr>\n";
 				echo "<td class=\"align_left\">\n" . $enemy->name[NOMINATIVE] . "</td>\n";
 				echo "<td class=\"align_center\">\n" . $enemy->attack_power . "</td>\n";
-				echo "<td class=\"align_center shift_stamina\">\n" . $enemy->stamina_act . "/" . $enemy->stamina_max . "</td>\n";
+				echo "<td class=\"align_center shift_stamina\">\n" . $enemy->stamina . "</td>\n";
 				echo "</tr>\n";
 			}
 			
