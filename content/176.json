@@ -17,9 +17,11 @@
             "node": "fight_skill",
             "description": "MARK_FIGHT_SKILL",
             "conditions": [],
-			"target": [108, 350]
+            "target": [
+                108,
+                350
+            ]
         }
     ],
-    "show_hud": true,
-    "stats": []
+    "show_hud": true
 }

@@ -26,21 +26,21 @@
     ],
     "show_hud": true,
     "stats": [
-		{
-			"stat": "med_kit",
-			"mode": "substract",
-			"value": [
-				0,
-				1
-			]
-		},
-		{
-			"stat": "stamina",
-			"mode": "add",
-			"value": [
-				0,
-				4
-			]
-		}
-	]
+        {
+            "stat": "med_kit",
+            "mode": "substract",
+            "value": [
+                0,
+                1
+            ]
+        },
+        {
+            "stat": "stamina",
+            "mode": "add",
+            "value": [
+                0,
+                4
+            ]
+        }
+    ]
 }

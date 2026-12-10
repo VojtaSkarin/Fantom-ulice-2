@@ -22,7 +22,7 @@
             "stat": "life",
             "value": "revive"
         },
-		{
+        {
             "stat": "fight_skill",
             "mode": "initialize",
             "value": [
@@ -130,6 +130,11 @@
                 0
             ]
         },
+		{
+			"stat": "weapon",
+			"name": "nožem",
+			"damage": 2
+		},
         {
             "stat": "equipment",
             "mode": "set",

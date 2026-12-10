@@ -12,16 +12,19 @@
 <body>
 <div class="page">
 <div class="page-content">
+	<!-- Signpost table -->
 	<?php
 	include 'signpost-table.php';
 	?>
 	
+	<!-- Game engine -->
 	<?php
 	session_start();
 	
 	/* CONSTANTS */
 	{
 		define('DEBUG', true);
+		define('SKIP_RENDER', array('fight', 'fight-round-result'));
 		
 		// Content blocks
 		define('TITLE_MAIN', 'title_main');
@@ -55,6 +58,7 @@
 		// Stats
 		define('LIFE', 'life');
 		define('EQUIPMENT', 'equipment');
+		define('WEAPON', 'weapon');
 		define('FIGHT_SKILL', 'fight_skill');
 		define('STAMINA', 'stamina');
 		define('LUCK', 'luck');
@@ -85,6 +89,11 @@
 			'MARK_CONTINUE' => 'Pokračovat',
 			'MARK_NEXT' => '<i>Další stránka</i>',
 			));
+			
+		// FIGHT
+		define('FIST_FIGHT', 1);
+		define('GUN_FIGHT', 2);
+		define('VEHICLE_FIGHT', 3);
 		
 		define("ITEMS", array("HOSE" => "plastiková hadice"));
 
@@ -105,7 +114,7 @@
 		$_SESSION['node'] = $_GET['goto'];
 		$_SESSION['executed'] = false;
 		
-		header('Location: game.php');
+		//header('Location: game.php');
 	}
 	
 	// ACTION Process player's commands
@@ -134,15 +143,19 @@
 	}
 	
 	// Parse JSON data (already with NEW node)
-	if ($_SESSION['node'] != 'fight') {
-		$file_content = file_get_contents("content/".$_SESSION['node'].".json");
-		$sanitized = str_replace(["\r\n", "\t"], '', $file_content);
+	{
+		$data = null;
 		
-		try {
-			$data = json_decode($sanitized, null, 512, JSON_THROW_ON_ERROR);
+		if (! in_array($_SESSION['node'], SKIP_RENDER)) {
+			$file_content = file_get_contents("content/".$_SESSION['node'].".json");
+			$sanitized = str_replace(["\r\n", "\t"], '', $file_content);
 			
-		} catch (Exception $e) {
-			echo "<div style=\"color: red; font-size: 40; font-weight: bold; text-transform: uppercase;\" >".$e->getMessage()."</div>";
+			try {
+				$data = json_decode($sanitized, null, 512, JSON_THROW_ON_ERROR);
+				
+			} catch (Exception $e) {
+				echo "<div style=\"color: red; font-size: 40; font-weight: bold; text-transform: uppercase;\" >".$e->getMessage()."</div>";
+			}
 		}
 	}
 
@@ -155,187 +168,342 @@
 	if (! $_SESSION['executed']) {
 		$_SESSION['executed'] = true;
 
-		// Luck
+		// Evaluate luck check
 		if ($_SESSION['node'] == 'luck') {
 			$_SESSION['throw'] = rand(1, 6) + rand(1, 6);
 			$_SESSION['luck'] = $_SESSION['throw'] <= $_SESSION['stats'][LUCK][ACT];
 		}
 		
-		// Fight skill
+		// Evaluate fight skill check
 		if ($_SESSION['node'] == 'fight_skill') {
 			$_SESSION['throw'] = rand(1, 6) + rand(1, 6);
 			$_SESSION['fight_skill'] = $_SESSION['throw'] <= $_SESSION['stats'][FIGHT_SKILL][ACT];
 		}
 
-		// Stats
-		foreach ($data->stats as $stat) {
-			update_stat($stat);
-			
-			// Check and update death condition
-			if (! check_alive() && $_SESSION['node'] != 'intro') {
-				break;
+		// Update stats
+		if ($data != null && property_exists($data, 'stats')) {
+			foreach ($data->stats as $stat) {
+				update_stat($stat);
+				
+				// Check and update death condition
+				if (! check_alive() && $_SESSION['node'] != 'intro') {
+					break;
+				}
 			}
 		}
 		
-		/*
 		// Initialize enemy table
-			if ($_SESSION['node'] != 'fight') {
-				$_SESSION['round'] = 1;
+		if ($data != null && property_exists($data, 'fight')) {
+			$_SESSION['round'] = 1;
+			
+			$_SESSION['fight'] = $data->fight;
+			
+			foreach ($_SESSION['fight']->enemies as $enemy) {
+				$enemy->stamina_act = $enemy->stamina_max;
+			}
+		}
+		
+		// Proccess one round of fight
+		if ($_SESSION['node'] == 'fight-round-result') {
+		$input = intval($_GET['action']) - 1;
+		$target = intdiv($input, 2);
+		$attack_type = $input % 2 == 0;
+		
+		if (true /*|| ja_ziju()*/) {
+			/*if (! libovolny_nepritel_zije() ||
+				($_SESSION['kolo_konec'] != 0 &&
+				 $_SESSION['kolo'] > $_SESSION['kolo_konec'])) {
+				if ($cil == 0) {
+					$_SESSION['stav'] = $mapa[$_SESSION['minuly-stav'] . '-boj'][0];
+					
+					if ($_SESSION['pocet_zasahu'] > 1 &&
+						$_SESSION['typ_souboje'] == Souboj::Strelba)
+					{
+						$_SESSION['umeni_boje_ted'] = max($_SESSION['umeni_boje_ted'] - 1, 0);
+					}
+				}
 				
-				$_SESSION['enemies'] = $content->enemies;
-				
-				foreach ($_SESSION['enemies'] as $enemy) {
-					$enemy->stamina_act = $enemy->stamina_max;
+			} else*/ {
+				if (array_key_exists($target, $_SESSION['fight']->enemies) /*&&
+					jeden_nepritel_zije($_SESSION['nepritel'][$cil]) &&
+					($_SESSION['utok'] == Utok::Zaroven ||
+					 $cil == $_SESSION['pristi_cil']) &&
+					($typ_utoku ||
+					 ($_SESSION['typ_souboje'] == Souboj::Vozidla &&
+					  $_SESSION['rakety'] > 0))*/) {					// <-- ZAČÁTEK ZÁVORKY 
+					
+					$enemy = $_SESSION['fight']->enemies[$target];
+					
+					/*$_SESSION['cil'] = $_SESSION['pristi_cil'];
+					
+					do {
+						$_SESSION['pristi_cil'] = ($_SESSION['pristi_cil'] + 1) % count($_SESSION['nepritel']);
+					} while (! jeden_nepritel_zije($_SESSION['nepritel'][$_SESSION['pristi_cil']]));
+						
+					for ($i = 0; $i < count($_SESSION['nepritel']); $i++) {
+						$nepritel = &$_SESSION['nepritel'][$i];
+						
+						if (! jeden_nepritel_zije($nepritel) ||
+							($_SESSION['utok'] == Utok::Stridave &&
+							 $i != $_SESSION['cil'])) {
+							$nepritel['poskozeni'] = 0;
+							$nepritel['zpusob_smrti'] = true;
+							continue;
+						}
+						
+						if (! $typ_utoku) {
+							$nepritel['vydrz_ted'] = 0;
+							$nepritel['poskozeni'] = 0;
+							$nepritel['zpusob_smrti'] = false;
+							$_SESSION['rakety']--;
+							continue;
+						}*/
+						
+						$attack_power_enemy = rand(1, 6) + rand(1, 6) + $enemy->attack_power;
+						$attack_power_me = rand(1, 6) + rand(1, 6); /*+ aktuální změna co platí'];*/
+						
+						/*if (array_key_exists($_SESSION['kolo'], $_SESSION['utocna_sila_ja_zmena_kola'])) {
+							$utocne_cislo_ja += $_SESSION['utocna_sila_ja_zmena_kola'][$_SESSION['kolo']];
+						}*/
+						
+						/*if (in_array($_SESSION['typ_souboje'], $souboje_vozidel)) {
+							$utocne_cislo_ja += $_SESSION['palebna_sila_ted'];
+						} else */{
+							// FIST_FIGHT
+							$attack_power_me += $_SESSION['fight_skill'];
+							
+							/*if ($_SESSION['typ_souboje'] == Souboj::Strelba &&
+								in_array('magnum', $_SESSION['vybaveni']))
+							{
+								$utocne_cislo_ja += 1;
+							}*/
+						}
+						
+						/*$nepritel['utocne_cislo_ja'] = $utocne_cislo_ja;
+						$nepritel['utocne_cislo_protivnik'] = $utocne_cislo_protivnik;*/
+						
+						/*if ($_SESSION['typ_souboje'] == Souboj::Tvari_v_tvar)*/ {
+							$damage = 0;
+							
+							if ($attack_power_me > $attack_power_enemy) {
+								$damage = $_SESSION['weapon']->damage;
+							} else if ($attack_power_me < $attack_power_enemy) {
+								$damage = $enemy->weapon;
+							}
+							
+						}/* else if ($_SESSION['typ_souboje'] == Souboj::Srazky) {
+							$poskozeni = 2;
+							
+						} else {
+							$poskozeni = rand(1, 6);
+						}*/
+						
+						if ($attack_power_me > $attack_power_enemy) {
+							//if ($i == $cil) {
+								$enemy['stamina_act'] = max($enemy['stamina_act'] - $damage, 0);
+								//$nepritel['poskozeni'] = $poskozeni;
+							/*} else {
+								$nepritel['poskozeni'] = 0;
+								$nepritel['byl_cil'] = false;
+							}*/
+							
+						} else if ($attack_power_me < $attack_power_enemy) {/*
+							if (in_array($_SESSION['typ_souboje'], $souboje_vozidel)) {
+								$_SESSION['pancir_ted'] = max($_SESSION['pancir_ted'] - $poskozeni, 0);
+								
+							} else */{
+								$_SESSION['stamina_act'] = max($_SESSION['stamina_act'] - $damage, 0);
+							}
+							
+							//$_SESSION['pocet_zasahu'] += 1;
+							//$nepritel['poskozeni'] = -$poskozeni;
+							
+						} /*else {
+							$nepritel['poskozeni'] = 0;
+							$nepritel['byl_cil'] = $i == $cil;
+						}*/
+					}
+					
+					
+					$_SESSION['round'] += 1;
+					
+					$_SESSION['node'] = 'fight-round-result';
 				}
 			}
-		*/
+		}
 		
-		header('Location: game.php');
+		//header('Location: game.php');
 	}
 	
 	/* RENDER PAGE */
 	// Content
-	if ($_SESSION['node'] == 'fight') {
-		// title-main
-		array_push($data->content, (object) [
-			'type' => 'title_main',
-			'text' => $_SESSION['round'] . '. kolo'
-		]);
+	if (in_array($_SESSION['node'], SKIP_RENDER)) {
+		// title_main
+		render_title_main($_SESSION['round'] . '. kolo');
 		
-		// enemy-table
-		array_push($data->content, null);
-	}
-	//echo json_encode($data->content);
-	
-	foreach ($data->content as $content) {
-		// TITLE_MAIN
-		if ($content->type == TITLE_MAIN) {
-			echo "<div class=\"title-main\">\n";
-			echo $content->text."\n";
-			echo "</div>\n\n";
-
-		// TITLE_MIDDLE
-		} else if ($content->type == TITLE_MIDDLE) {
-			echo "<div class=\"title-middle\">\n";
-			echo $content->text."\n";
-			echo "</div>\n\n";
-			
-		// STORY
-		} else if ($content->type == STORY) {
-			if ($content->show == ALWAYS ||
-				($content->show == SURVIVED && $_SESSION['alive']) ||
-				($content->show == DIED && ! $_SESSION['alive'])) {
-				if ($content->start_tag) {
-					echo "<div class=\"text\">\n";
-				}
-				
-				echo $content->text."\n";
-				
-				if ($content->end_tag) {
-					echo "</div>\n\n";
-				}
-			}
+		// enemy_table
+		render_enemy_table();
 		
-		// ENEMY TABLE
-		} else if ($content->type == ENEMY_TABLE) {
-			echo "<table class=\"enemy_table\">\n";
+		// Prompt
+		echo "<div class=\"text\">\n";
+		echo "Čím a na koho chceš zaútočit?\n";
+		echo "</div>\n";
+		
+		// Target choice table
+		echo "<table class=\"target-choice\">\n";
+		echo "<tr>\n";
+		
+		// Prompt for type of attack
+		if ($_SESSION['fight']->fight_type == FIST_FIGHT) {
+			echo "<td>Zaútočit " . $_SESSION['weapon']->name . "</td>\n";
 			
-			// Header
-			echo "<thead>\n";
+		} else if ($_SESSION['fight']->fight_type == VEHICLE_FIGHT) {
+			echo "<td>Pálit z kulometu</td>\n";
+			echo "<td>Vystřelit raketu</td>\n";
+			
+		} else if ($_SESSION['fight']->fight_type == GUN_FIGHT) {
+			echo "<td>Vystřelit</td>\n";
+		}
+		
+		echo "</tr>\n";
+		
+		foreach ($_SESSION['fight']->enemies as $i => $enemy) {
 			echo "<tr>\n";
-			echo "<th></td>\n";
-			// buď umění boje nebo palebná síla
-			echo "<th class=\"align_center normal\">UMĚNÍ BOJE</td>\n";
-			// buď pancíř, nebo stamina
-			echo "<th class=\"align_right normal\">STAMINA</td>\n";
+			
+			if ((true || jeden_nepritel_zije($nepritel)) /*&&
+				($_SESSION['utok'] != Utok::Stridave ||
+				 $_SESSION['pristi_cil'] == $i)*/)
+			{
+				echo "<td>\n";
+				echo "<div class=\"link\">\n";
+				echo "<a href=\"game.php?action=" . (2 * $i + 1) . "\">" . $enemy->name[NOMINATIVE] . "</a>\n";
+				echo "</div>\n";
+				echo "</td>\n";
+				
+				// Option to launch rocket
+				if ($_SESSION['fight']->fight_type == VEHICLE_FIGHT) {
+					echo "<td>\n";
+					echo "<div class=\"link\">\n";
+					
+					if ($_SESSION['rakety'] > 0) {
+						echo "<a href=\"game.php?action=" . (2 * $i + 2) . "\">" . $nepritel['jmeno'][0] . "</a>\n";
+					}
+					
+					echo "</div>\n";
+					echo "</td>\n";
+				}
+			}
+			
 			echo "</tr>\n";
-			echo "</thead>\n";
-			
-			// Body
-			echo "<tbody>\n";
-			
-			foreach ($content->enemies as $enemy) {
-				echo "<tr>\n";
-				echo "<td class=\"align_left\">\n" . $enemy->name[NOMINATIVE] . "</td>\n";
-				echo "<td class=\"align_center\">\n" . $enemy->attack_power . "</td>\n";
-				echo "<td class=\"align_center shift_stamina\">\n" . $enemy->stamina_act . '/' . $enemy->stamina_max . "</td>\n";
-				echo "</tr>\n";
-			}
-			
-			echo "</tbody>\n";
-			
-			echo "</table>\n";
+		}
+		
+		echo "</table>\n";
 	
-		// NOTE
-		} else if ($content->type == NOTE) {
-			echo "<div class=\"note\">\n";
-			echo $content->text."\n";
-			echo "</div>\n\n";
-	
-		// IMAGE
-		} else if ($content->type == IMAGE) {
-			if ($content->src != null) {
-				echo "<img class=\"fullsize\" src=\"images/".$content->src."\">\n\n";
-			} else {
-				echo "ERROR: Image is missing!";
+	} else { /* ! $_SESSION['node'] in ['fight', 'fight_round_result'] */
+		foreach ($data->content as $content) {
+			// TITLE_MAIN
+			if ($content->type == TITLE_MAIN) {
+				render_title_main($content->text);
+
+			// TITLE_MIDDLE
+			} else if ($content->type == TITLE_MIDDLE) {
+				echo "<div class=\"title-middle\">\n";
+				echo $content->text."\n";
+				echo "</div>\n\n";
+				
+			// STORY
+			} else if ($content->type == STORY) {
+				if ($content->show == ALWAYS ||
+					($content->show == SURVIVED && $_SESSION['alive']) ||
+					($content->show == DIED && ! $_SESSION['alive'])) {
+					if ($content->start_tag) {
+						echo "<div class=\"text\">\n";
+					}
+					
+					echo $content->text."\n";
+					
+					if ($content->end_tag) {
+						echo "</div>\n\n";
+					}
+				}
+			
+			// ENEMY TABLE
+			} else if ($content->type == ENEMY_TABLE) {
+				render_enemy_table();
+		
+			// NOTE
+			} else if ($content->type == NOTE) {
+				echo "<div class=\"note\">\n";
+				echo $content->text."\n";
+				echo "</div>\n\n";
+		
+			// IMAGE
+			} else if ($content->type == IMAGE) {
+				if ($content->src != null) {
+					echo "<img class=\"fullsize\" src=\"images/".$content->src."\">\n\n";
+				} else {
+					echo "ERROR: Image is missing!";
+				}
+
+			// LUCK CHECK RESULT
+			} else if ($content->type == LUCK_RESULT) {
+				echo "<div class=\"text\">\n";
+				echo "Výsledek hodu: " . $_SESSION['throw'] . "\n";
+				echo "</div>\n\n";
+				
+				echo "<div class=\"text\">\n";
+				echo ($_SESSION['luck'] ? "Máš štěstí." : "Máš smůlu.") . "\n";
+				echo "</div>\n\n";
+
+			// FIGHT SKILL CHECK RESULT
+			} else if ($content->type == FIGHT_SKILL_RESULT) {
+				echo "<div class=\"text\">\n";
+				echo "Výsledek hodu: " . $_SESSION['throw'] . "\n";
+				echo "</div>\n\n";
+				
+				echo "<div class=\"text\">\n";
+				echo ($_SESSION['fight_skill'] ? "Zvládl jsi zareagovat." : "Nezvládl jsi zareagovat.") . "\n";
+				echo "</div>\n\n";
 			}
-
-		// LUCK CHECK RESULT
-		} else if ($content->type == LUCK_RESULT) {
-			echo "<div class=\"text\">\n";
-			echo "Výsledek hodu: " . $_SESSION['throw'] . "\n";
-			echo "</div>\n\n";
-			
-			echo "<div class=\"text\">\n";
-			echo ($_SESSION['luck'] ? "Máš štěstí." : "Máš smůlu.") . "\n";
-			echo "</div>\n\n";
-
-		// FIGHT SKILL CHECK RESULT
-		} else if ($content->type == FIGHT_SKILL_RESULT) {
-			echo "<div class=\"text\">\n";
-			echo "Výsledek hodu: " . $_SESSION['throw'] . "\n";
-			echo "</div>\n\n";
-			
-			echo "<div class=\"text\">\n";
-			echo ($_SESSION['fight_skill'] ? "Zvládl jsi zareagovat." : "Nezvládl jsi zareagovat.") . "\n";
-			echo "</div>\n\n";
 		}
 	}
 	
 	// Option links
 	{
-		echo "<div class=\"link-block\">\n";
-		
-		if ($_SESSION['alive']) {
-			foreach ($data->options as $i => $option) {
-				// If option is to check luck or fight-skill, target has to ba saved to $_SESSION
-				if (! in_array($_SESSION['node'], OVERRIDE_OPTIONS) && ! empty($option->target)) {
-					$_SESSION['options_luck'] = $_SESSION['options_fight_skill'] = $option->target;
+		if ($data != null) {
+			echo "<div class=\"link-block\">\n";
+			
+			if ($_SESSION['alive']) {
+				foreach ($data->options as $i => $option) {
+					// If option is to check luck or fight-skill, target has to ba saved to $_SESSION
+					if (! in_array($_SESSION['node'], OVERRIDE_OPTIONS) && ! empty($option->target)) {
+						$_SESSION['options_luck'] = $_SESSION['options_fight_skill'] = $option->target;
+					}
+			
+					if (! conditions_met($option)) {
+						continue;
+					}
+					
+					echo "<div class=\"link\">\n";
+					
+					$description = replace_marks($option->description);
+					$description = str_replace('MARK_TURN', "Otočit na <b>" . $option->node . "</b>", $description);
+					
+					echo "<a href=\"game.php?action=".($i + 1)."\">".$description."</a>\n";
+					echo "</div>\n\n";
 				}
-		
-				if (! conditions_met($option)) {
-					continue;
-				}
-				
+			// $_SESSION['alive'] == false
+			} else {
 				echo "<div class=\"link\">\n";
-				
-				$description = replace_marks($option->description);
-				$description = str_replace('MARK_TURN', "Otočit na <b>" . $option->node . "</b>", $description);
-				
-				echo "<a href=\"game.php?action=".($i + 1)."\">".$description."</a>\n";
+				echo "<a href=\"index.php\">Přijmout porážku&nbsp;a vrátit se na úvodní stránku</a>\n";
 				echo "</div>\n\n";
 			}
-		// $_SESSION['alive'] == false
-		} else {
-			echo "<div class=\"link\">\n";
-			echo "<a href=\"index.php\">Přijmout porážku&nbsp;a vrátit se na úvodní stránku</a>\n";
+			
 			echo "</div>\n\n";
 		}
-		
-		echo "</div>\n\n";
 	}
 	
-	// HUD
+	// Debug prints
 	if (DEBUG) {
 		echo "<div class=\"stat-block\">\n";
 		echo "<i>Node: " . $_SESSION['node'] . "</i>\n";
@@ -344,7 +512,8 @@
 		echo "</div>\n\n";
 	}
 	
-	if ($data->show_hud) {
+	// HUD
+	if ($data == null || $data->show_hud) {
 		echo "<div class=\"stat-block\">\n";
 		
 		// Combat skill
@@ -544,6 +713,7 @@
 				} else if ($change->value == KILL) {
 					$_SESSION['alive'] = false;
 				}
+				
 			// Update EQUIPMENT
 			} else if ($change->stat == EQUIPMENT) {
 				//foreach ($data->equipment as $equipment) {
@@ -557,6 +727,11 @@
 						$_SESSION['stats'][EQUIPMENT] = array_diff($_SESSION[EQUIPMENT], $data->equipment->content);
 					}
 				}*/
+			
+			// Update WEAPON
+			} else if ($change->stat == WEAPON) {
+				$_SESSION['weapon'] = $change;
+				
 			// Update everything else
 			} else {
 				$stat = &$_SESSION['stats'][$change->stat];
@@ -608,10 +783,47 @@
 			
 			return $met;
 		}
+		
+		function render_title_main($text) {
+			echo "<div class=\"title-main\">\n";
+			echo $text . "\n";
+			echo "</div>\n\n";
+		}
+		
+		function render_enemy_table() {
+			echo "<table class=\"enemy_table\">\n";
+				
+				// Header
+				echo "<thead>\n";
+				echo "<tr>\n";
+				echo "<th></td>\n";
+				// buď umění boje nebo palebná síla
+				echo "<th class=\"align_center normal\">UMĚNÍ BOJE</td>\n";
+				// buď pancíř, nebo stamina
+				echo "<th class=\"align_right normal\">STAMINA</td>\n";
+				echo "</tr>\n";
+				echo "</thead>\n";
+				
+				// Body
+				echo "<tbody>\n";
+				
+				foreach ($_SESSION['fight']->enemies as $enemy) {
+					echo "<tr>\n";
+					echo "<td class=\"align_left\">\n" . $enemy->name[NOMINATIVE] . "</td>\n";
+					echo "<td class=\"align_center\">\n" . $enemy->attack_power . "</td>\n";
+					echo "<td class=\"align_center shift_stamina\">\n" . $enemy->stamina_act . '/' . $enemy->stamina_max . "</td>\n";
+					echo "</tr>\n";
+				}
+				
+				echo "</tbody>\n";
+				
+				echo "</table>\n";
+		}
 	}
 
 	?>
 	
+	<!-- Feedback -->
 	<?php
 	include 'feedback.php';
 	?>

@@ -41,6 +41,5 @@
             "conditions": []
         }
     ],
-    "show_hud": false,
-    "stats": []
+    "show_hud": false
 }

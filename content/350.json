@@ -11,9 +11,9 @@
             "end_tag": true,
             "show": "always"
         },
-		{
-			"type": "enemy_table"
-		},
+        {
+            "type": "enemy_table"
+        },
         {
             "type": "story",
             "text": "K&nbsp;rozhodnutí tohoto souboje (až do smrti) použij pravidla pro boj tváří v&nbsp;tvář. Tvůj nůž i&nbsp;psovy tesáky působí zranění za 2&nbsp;body STAMINY. Pokud zvítězíš, otoč na <b>89</b>.",
@@ -30,15 +30,21 @@
         }
     ],
     "show_hud": true,
-    "stats": [],
-	"fight": {
-		"end_type": true,
-		"enemies": [{
-			"name": ["DIVOKÝ PES", "DIVOKÉHO PSA", "DIVOKÝM PSEM"],
-			"gender": true,
-			"attack_power": 7,
-			"weapon": 2,
-			"stamina_max": 5
-		}]
-	}
+    "fight": {
+		"fight_type": 1,
+        "end_type": true,
+        "enemies": [
+            {
+                "name": [
+                    "DIVOKÝ PES",
+                    "DIVOKÉHO PSA",
+                    "DIVOKÝM PSEM"
+                ],
+                "gender": true,
+                "attack_power": 7,
+                "weapon": 2,
+                "stamina_max": 5
+            }
+        ]
+    }
 }

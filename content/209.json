@@ -19,7 +19,7 @@
     "options": [],
     "show_hud": true,
     "stats": [
-		{
+        {
             "stat": "credits",
             "mode": "set",
             "value": [
@@ -27,7 +27,7 @@
                 0
             ]
         },
-		{
+        {
             "stat": "med_kit",
             "mode": "set",
             "value": [
@@ -75,14 +75,14 @@
                 0
             ]
         },
-		{
-			"stat": "equipment",
-			"mode": "set",
-			"content": []
-		},
+        {
+            "stat": "equipment",
+            "mode": "set",
+            "content": []
+        },
         {
             "stat": "life",
             "value": "kill"
         }
-	]
+    ]
 }

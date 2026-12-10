@@ -220,7 +220,7 @@ img.qr {
 }
 
 .shift_stamina {
-	padding-left: 3.2rem;
+	padding-left: 3.25rem;
 }
 
 .align_left {
@@ -239,17 +239,16 @@ img.qr {
 	font-weight: normal;
 }
 
+.target-choice {
+	font-size: var(--font-size);
+	text-align: center;
+}
+
 /*
 div.text-choice {
 	margin: auto;
 	margin-top: 0.75rem;
 	text-align: justify;
-}
-
-table.target-choice {
-	margin: auto;
-	font-size: var(--font-size);
-	text-align: center;
 }
 
 td.align-center-shift-stamina {

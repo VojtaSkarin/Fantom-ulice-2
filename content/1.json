@@ -28,6 +28,5 @@
             "conditions": []
         }
     ],
-    "show_hud": true,
-    "stats": []
+    "show_hud": true
 }
