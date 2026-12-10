@@ -8,10 +8,6 @@ function pocet_kol($pocet) {
 	return 'kol';
 }
 
-echo "<div class=\"title-main\">\n";
-echo $_SESSION['kolo'] . ". kolo\n";
-echo "</div>\n";
-
 include 'enemy-table.php';
 
 if (ja_ziju()) {

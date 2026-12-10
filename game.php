@@ -134,7 +134,7 @@
 	}
 	
 	// Parse JSON data (already with NEW node)
-	{
+	if ($_SESSION['node'] != 'fight') {
 		$file_content = file_get_contents("content/".$_SESSION['node'].".json");
 		$sanitized = str_replace(["\r\n", "\t"], '', $file_content);
 		
@@ -177,11 +177,36 @@
 			}
 		}
 		
+		/*
+		// Initialize enemy table
+			if ($_SESSION['node'] != 'fight') {
+				$_SESSION['round'] = 1;
+				
+				$_SESSION['enemies'] = $content->enemies;
+				
+				foreach ($_SESSION['enemies'] as $enemy) {
+					$enemy->stamina_act = $enemy->stamina_max;
+				}
+			}
+		*/
+		
 		header('Location: game.php');
 	}
 	
 	/* RENDER PAGE */
 	// Content
+	if ($_SESSION['node'] == 'fight') {
+		// title-main
+		array_push($data->content, (object) [
+			'type' => 'title_main',
+			'text' => $_SESSION['round'] . '. kolo'
+		]);
+		
+		// enemy-table
+		array_push($data->content, null);
+	}
+	//echo json_encode($data->content);
+	
 	foreach ($data->content as $content) {
 		// TITLE_MAIN
 		if ($content->type == TITLE_MAIN) {
@@ -213,16 +238,15 @@
 		
 		// ENEMY TABLE
 		} else if ($content->type == ENEMY_TABLE) {
-			// Save enemy table
-			$_SESSION['enemy_table'] = $content->enemies;
-			
 			echo "<table class=\"enemy_table\">\n";
 			
 			// Header
 			echo "<thead>\n";
 			echo "<tr>\n";
 			echo "<th></td>\n";
+			// buď umění boje nebo palebná síla
 			echo "<th class=\"align_center normal\">UMĚNÍ BOJE</td>\n";
+			// buď pancíř, nebo stamina
 			echo "<th class=\"align_right normal\">STAMINA</td>\n";
 			echo "</tr>\n";
 			echo "</thead>\n";
@@ -234,7 +258,7 @@
 				echo "<tr>\n";
 				echo "<td class=\"align_left\">\n" . $enemy->name[NOMINATIVE] . "</td>\n";
 				echo "<td class=\"align_center\">\n" . $enemy->attack_power . "</td>\n";
-				echo "<td class=\"align_center shift_stamina\">\n" . $enemy->stamina . "</td>\n";
+				echo "<td class=\"align_center shift_stamina\">\n" . $enemy->stamina_act . '/' . $enemy->stamina_max . "</td>\n";
 				echo "</tr>\n";
 			}
 			
